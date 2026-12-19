@@ -146,434 +146,484 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-:root{color-scheme:dark;--bg:#07051a;--bg2:#0d0a2a;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.085);--line:rgba(255,255,255,.14);--txt:#f4f2ff;--muted:#c6c1e8;--muted2:#9d97c9;--vio:#8b5cf6;--pink:#ec4899;--cyan:#22d3ee;--amber:#f59e0b;--green:#34d399;--blue:#38bdf8;--max:1180px}
+:root{color-scheme:light;--ink:#0f172a;--muted:#52607a;--faint:#7c8aa5;--line:#e3e9f4;--soft:#f5f8fc;--navy:#0a1128;--navy2:#101a3a;--blue:#2563eb;--violet:#7c3aed;--grad:linear-gradient(92deg,#2563eb,#7c3aed);--max:1200px;--shadow:0 24px 60px -24px rgba(15,35,90,.28)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:"Outfit",system-ui,sans-serif;font-size:17px;line-height:1.65;overflow-x:hidden}
-h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.15;margin:0}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{margin:0;line-height:1.14;letter-spacing:-.025em;font-weight:800}
 p{margin:0}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
-a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-::selection{background:var(--pink);color:#fff}
-.wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
-section{padding:96px 0;scroll-margin-top:86px;position:relative}
-.grad{background:linear-gradient(92deg,#22d3ee,#8b5cf6 38%,#ec4899 68%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.8rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#d8ccff;padding:9px 16px;border:1px solid rgba(167,139,250,.45);border-radius:999px;background:rgba(139,92,246,.14)}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--pink));box-shadow:0 0 12px var(--pink)}
-.head{max-width:760px;margin:0 auto 54px;text-align:center}
-.head h2{font-size:clamp(2rem,4.6vw,3rem);margin:20px 0 14px;letter-spacing:-.02em}
-.head p{color:var(--muted);font-size:1.09rem}
-.band{background:linear-gradient(180deg,rgba(139,92,246,.07),rgba(34,211,238,.04));border-block:1px solid var(--line)}
-/* Content is always visible — animation never hides or moves it.
-   .rv only triggers the counters when scrolled into view. */
-.rv{opacity:1;transform:none}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+::selection{background:#c7d7fe}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:3px;border-radius:8px}
+.wrap{width:min(var(--max),100% - 44px);margin-inline:auto}
+section{padding:104px 0;scroll-margin-top:84px}
+.grad{background:linear-gradient(92deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--grad)}
+.head{max-width:760px;margin:0 auto 58px;text-align:center}
+.head .eyebrow{justify-content:center}
+.head h2{font-size:clamp(2.05rem,4.6vw,3.1rem);margin:16px 0 14px}
+.head p{color:var(--muted);font-size:1.1rem}
+.soft{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:15px 32px;border-radius:14px;font-weight:700;font-size:1rem;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-main{background:var(--grad);color:#fff;box-shadow:0 14px 30px -10px rgba(79,70,229,.65)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 20px 36px -12px rgba(79,70,229,.7)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:#eef2ff}
+.btn-outline{background:#fff;color:var(--ink);border-color:#cbd6ea}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.btn:active{transform:translateY(0)}
 /* header */
-header{position:fixed;inset:0 0 auto;z-index:90;background:rgba(7,5,26,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:24px;height:74px}
-.brand{display:flex;align-items:center;gap:13px;white-space:nowrap;min-height:54px}
-.logo{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;font-family:"Sora";font-weight:800;font-size:1.02rem;color:#fff;background:linear-gradient(135deg,#22d3ee,#8b5cf6 45%,#ec4899 80%,#f59e0b);box-shadow:0 10px 26px rgba(139,92,246,.5),inset 0 1px 0 rgba(255,255,255,.5);transform:perspective(300px) rotateX(8deg) rotateY(-10deg)}
-.brand-name{font-family:"Sora";font-weight:700;font-size:1.22rem}
-.brand-name small{display:block;font-family:"Outfit";font-size:.62rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted2)}
+header{position:fixed;inset:0 0 auto;z-index:90;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+header.scrolled{box-shadow:0 12px 34px -18px rgba(15,35,90,.35)}
+.nav{display:flex;align-items:center;gap:26px;height:74px}
+.brand{display:flex;align-items:center;gap:12px;min-height:54px;white-space:nowrap}
+.logo{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:13px;background:var(--grad);color:#fff;font-weight:800;font-size:.98rem;letter-spacing:.02em;box-shadow:0 10px 22px -8px rgba(79,70,229,.7)}
+.brand-name{font-weight:800;font-size:1.18rem;letter-spacing:-.02em;line-height:1.15}
+.brand-name small{display:block;font-size:.6rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
 .nav nav{display:flex;gap:2px;margin-left:auto}
-.nav nav a{padding:12px 13px;min-height:48px;display:inline-flex;align-items:center;font-weight:600;color:var(--muted);border-radius:10px}
-.nav nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:15px 32px;cursor:pointer;font-weight:700;font-size:1rem;border-radius:16px;border:1px solid transparent;white-space:nowrap;transition:filter .2s,background .2s}
-.btn svg{width:19px;height:19px;flex:none}
-.btn-main{background:linear-gradient(92deg,#7c3aed,#ec4899 60%,#f97316);color:#fff;box-shadow:0 14px 34px rgba(236,72,153,.38),inset 0 1px 0 rgba(255,255,255,.45)}
-.btn-main:hover{filter:brightness(1.12)}
-.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:var(--line)}
-.btn-ghost:hover{background:rgba(255,255,255,.13)}
-.btn:active{filter:brightness(.9)}
-.nav .btn{min-height:50px;padding:11px 24px;font-size:.92rem;border-radius:13px}
+.nav nav a{padding:12px 13px;min-height:48px;display:inline-flex;align-items:center;font-weight:600;font-size:.96rem;color:#33415e;border-radius:10px}
+.nav nav a:hover{color:var(--blue);background:#eff4ff}
+.nav .btn{min-height:50px;padding:11px 24px;font-size:.93rem;border-radius:12px}
 /* hero */
-.hero{padding:158px 0 84px;overflow:hidden;background:radial-gradient(900px 520px at 85% -5%,rgba(236,72,153,.28),transparent 62%),radial-gradient(800px 520px at 5% 0%,rgba(34,211,238,.22),transparent 60%),radial-gradient(700px 500px at 50% 115%,rgba(139,92,246,.3),transparent 65%),linear-gradient(180deg,#0b0728,var(--bg) 75%)}
-#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-.hero h1{font-size:clamp(2.5rem,5.6vw,4.15rem);font-weight:800;letter-spacing:-.025em;margin:24px 0 20px}
-.hero .lede{color:var(--muted);font-size:1.16rem;max-width:580px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:15px;margin-top:36px}
-.hero-cta .btn{min-height:62px;padding:16px 34px;font-size:1.03rem}
-.hero-note{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:var(--muted);font-weight:600;font-size:.95rem}
+.hero{position:relative;overflow:hidden;color:#fff;padding:158px 0 0;background:radial-gradient(900px 520px at 88% -10%,rgba(124,58,237,.5),transparent 62%),radial-gradient(760px 500px at -8% 6%,rgba(37,99,235,.5),transparent 60%),linear-gradient(180deg,#0c1430,var(--navy) 78%)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(148,178,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,178,255,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(78% 72% at 50% 32%,#000 25%,transparent 80%);mask-image:radial-gradient(78% 72% at 50% 32%,#000 25%,transparent 80%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.hero .eyebrow{color:#93c5fd}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.35rem);margin:20px 0 20px}
+.hero .lede{color:#c3cdea;font-size:1.18rem;line-height:1.72;max-width:570px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-cta .btn{min-height:62px;padding:16px 34px}
+.hero-note{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:30px;color:#aebadd;font-weight:600;font-size:.95rem}
 .hero-note span{display:inline-flex;gap:8px;align-items:center}
-.hero-note svg{width:17px;height:17px;color:var(--green)}
-/* 3D scene */
-.scene{position:relative;height:520px;perspective:1100px;pointer-events:none}
-.glow{position:absolute;left:50%;top:52%;width:380px;height:380px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.55),rgba(236,72,153,.22) 48%,transparent 70%);filter:blur(8px)}
-.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:2px solid transparent}
-.ring1{width:430px;height:430px;margin:-215px;border-top-color:rgba(34,211,238,.8);border-right-color:rgba(139,92,246,.5);animation:spin 16s linear infinite}
-.ring2{width:340px;height:340px;margin:-170px;border-bottom-color:rgba(236,72,153,.85);border-left-color:rgba(245,158,11,.55);animation:spinR 12s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinR{to{transform:rotate(-360deg)}}
-.cube-wrap{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px;transform-style:preserve-3d;animation:floaty 6s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(-14px)}50%{transform:translateY(16px)}}
-.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:cubeSpin 18s linear infinite}
-@keyframes cubeSpin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
-.face{position:absolute;inset:0;display:grid;place-items:center;border-radius:26px;border:1px solid rgba(255,255,255,.5);font-family:"Sora";font-weight:800;color:#fff;text-align:center;backface-visibility:hidden;box-shadow:inset 0 0 44px rgba(255,255,255,.22)}
-.face small{display:block;font-family:"Outfit";font-weight:700;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;opacity:.92}
-.face .big{font-size:2.5rem;line-height:1.05}
-.f1{background:linear-gradient(145deg,rgba(34,211,238,.88),rgba(59,130,246,.88));transform:translateZ(95px)}
-.f2{background:linear-gradient(145deg,rgba(139,92,246,.9),rgba(217,70,239,.88));transform:rotateY(90deg) translateZ(95px)}
-.f3{background:linear-gradient(145deg,rgba(236,72,153,.9),rgba(249,115,22,.88));transform:rotateY(180deg) translateZ(95px)}
-.f4{background:linear-gradient(145deg,rgba(245,158,11,.9),rgba(234,88,12,.88));transform:rotateY(-90deg) translateZ(95px)}
-.f5{background:linear-gradient(145deg,rgba(52,211,153,.88),rgba(20,184,166,.88));transform:rotateX(90deg) translateZ(95px)}
-.f6{background:linear-gradient(145deg,rgba(56,189,248,.88),rgba(139,92,246,.9));transform:rotateX(-90deg) translateZ(95px)}
-.chip3d{position:absolute;display:flex;align-items:center;gap:11px;padding:13px 17px;border-radius:17px;background:rgba(22,16,58,.78);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);box-shadow:0 22px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);animation:floaty 5.5s ease-in-out infinite;z-index:3}
-.chip3d b{font-family:"Sora";font-size:1.08rem;line-height:1.1;display:block}
-.chip3d span{font-size:.78rem;color:var(--muted);font-weight:600}
-.chip3d .ci{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;color:#fff}
-.chip3d .ci svg{width:22px;height:22px}
-.c-games{left:0;top:52px}.c-games .ci{background:linear-gradient(135deg,#ec4899,#f97316)}
-.c-bots{right:0;top:104px;animation-delay:-1.6s}.c-bots .ci{background:linear-gradient(135deg,#22d3ee,#3b82f6)}
-.c-ai{left:14px;bottom:64px;animation-delay:-3s}.c-ai .ci{background:linear-gradient(135deg,#8b5cf6,#d946ef)}
-.c-web{right:8px;bottom:26px;animation-delay:-.8s}.c-web .ci{background:linear-gradient(135deg,#34d399,#14b8a6)}
-.orb{position:absolute;border-radius:50%;box-shadow:inset -8px -10px 18px rgba(0,0,0,.35),inset 6px 8px 14px rgba(255,255,255,.55),0 18px 34px rgba(0,0,0,.4);animation:floaty 7s ease-in-out infinite;z-index:2}
-.o1{width:54px;height:54px;left:16%;top:16px;background:radial-gradient(circle at 32% 28%,#fde68a,#f59e0b 55%,#b45309)}
-.o2{width:38px;height:38px;right:15%;top:26px;background:radial-gradient(circle at 32% 28%,#a5f3fc,#22d3ee 55%,#0369a1);animation-delay:-2.2s}
-.o3{width:30px;height:30px;right:30%;bottom:44px;background:radial-gradient(circle at 32% 28%,#fbcfe8,#ec4899 55%,#9d174d);animation-delay:-4s}
-.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);max-width:980px;margin:66px auto 0;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.05);backdrop-filter:blur(12px);overflow:hidden}
-.stat{padding:28px 12px 24px;text-align:center}
+.hero-note svg{width:17px;height:17px;color:#34d399;flex:none}
+/* product mockups */
+.stage{position:relative;height:540px;pointer-events:none}
+.stage::before{content:"";position:absolute;left:8%;right:4%;top:12%;bottom:6%;border-radius:36px;background:radial-gradient(closest-side,rgba(99,102,241,.45),rgba(37,99,235,.14) 62%,transparent);filter:blur(6px)}
+.browser{position:absolute;left:0;top:44px;width:79%;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 44px 90px -30px rgba(0,0,0,.65);overflow:hidden;transform:perspective(1200px) rotateY(7deg) rotateX(2deg)}
+.browser-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);background:#f8fafc}
+.dot{width:11px;height:11px;border-radius:50%}
+.url{margin-left:10px;flex:1;max-width:250px;padding:5px 14px;border-radius:999px;background:#e9eef8;color:#64748f;font-size:.74rem;font-weight:700;text-align:center}
+.dash{display:grid;grid-template-columns:112px 1fr;min-height:300px}
+.dash-side{padding:20px 16px;border-right:1px solid var(--line);background:#fbfcfe;display:grid;align-content:start;gap:9px}
+.dash-side i{display:block;height:9px;border-radius:6px;background:#dbe4f3}
+.dash-side i.on{background:var(--grad);height:30px;border-radius:9px}
+.dash-side i:nth-child(3){width:78%}.dash-side i:nth-child(4){width:88%}.dash-side i:nth-child(5){width:66%}
+.dash-main{padding:22px 22px 18px}
+.dash-main .hello{font-weight:800;font-size:1.02rem;letter-spacing:-.01em}
+.dash-main .sub{color:var(--faint);font-size:.8rem;font-weight:600;margin:2px 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.kpi{border:1px solid var(--line);border-radius:13px;padding:12px 13px;background:#fff}
+.kpi b{display:block;font-size:1.42rem;line-height:1.1;letter-spacing:-.02em}
+.kpi:nth-child(1) b{color:var(--blue)}.kpi:nth-child(2) b{color:var(--violet)}.kpi:nth-child(3) b{color:#0d9488}
+.kpi span{font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.chart{margin-top:14px;border:1px solid var(--line);border-radius:13px;padding:16px 16px 12px;background:linear-gradient(180deg,#fbfcff,#fff)}
+.chart .clabel{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:9px;height:82px}
+.bars i{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#93c5fd,#2563eb);opacity:.9}
+.bars i:nth-child(2n){background:linear-gradient(180deg,#c4b5fd,#7c3aed)}
+.bars i:last-child{background:linear-gradient(180deg,#5eead4,#0d9488)}
+.phone{position:absolute;right:0;bottom:6px;width:196px;border-radius:34px;background:#0b1226;padding:10px;box-shadow:0 44px 84px -26px rgba(0,0,0,.7);transform:perspective(1100px) rotateY(-9deg) rotateX(2deg);animation:floaty 6.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:perspective(1100px) rotateY(-9deg) rotateX(2deg) translateY(0)}50%{transform:perspective(1100px) rotateY(-9deg) rotateX(2deg) translateY(-12px)}}
+.screen{border-radius:26px;background:linear-gradient(180deg,#141f47,#0d1533);padding:16px 14px 14px;color:#fff;overflow:hidden}
+.notch{width:64px;height:6px;border-radius:4px;background:rgba(255,255,255,.28);margin:0 auto 15px}
+.screen .ptitle{font-weight:800;font-size:.94rem}
+.screen .psub{color:#9fb0d8;font-size:.72rem;font-weight:600;margin:2px 0 13px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tile{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;color:#fff}
+.tile svg{width:21px;height:21px}
+.t1{background:linear-gradient(140deg,#2563eb,#38bdf8)}.t2{background:linear-gradient(140deg,#7c3aed,#c026d3)}
+.t3{background:linear-gradient(140deg,#0d9488,#34d399)}.t4{background:linear-gradient(140deg,#ea580c,#f59e0b)}
+.t5{background:linear-gradient(140deg,#db2777,#f472b6)}.t6{background:linear-gradient(140deg,#4f46e5,#818cf8)}
+.screen .pbar{margin-top:14px;border-radius:12px;background:rgba(255,255,255,.09);padding:11px 12px;display:flex;align-items:center;gap:9px;font-size:.72rem;font-weight:700}
+.screen .pbar i{width:8px;height:8px;border-radius:50%;background:#34d399;flex:none;box-shadow:0 0 0 4px rgba(52,211,153,.2)}
+.float-card{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:13px 18px 13px 14px;border-radius:16px;background:rgba(255,255,255,.97);color:var(--ink);box-shadow:0 26px 52px -18px rgba(0,0,0,.55);animation:floaty2 5.6s ease-in-out infinite}
+@keyframes floaty2{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float-card .fi{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;color:#fff}
+.float-card .fi svg{width:21px;height:21px}
+.float-card b{display:block;line-height:1.15;font-size:1.02rem}
+.float-card span{font-size:.76rem;font-weight:600;color:var(--faint)}
+.fc-games{left:6px;bottom:52px}.fc-games .fi{background:linear-gradient(140deg,#db2777,#f97316)}
+.fc-bots{right:24px;top:0;animation-delay:-2s}.fc-bots .fi{background:linear-gradient(140deg,#0284c7,#2563eb)}
+/* stats */
+.stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);max-width:1000px;margin:74px auto -58px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.stat{padding:30px 14px 26px;text-align:center}
 .stat+.stat{border-left:1px solid var(--line)}
-.stat b{display:block;font-family:"Sora";font-size:2.3rem;font-weight:800;line-height:1.1}
-.stat:nth-child(1) b{color:#22d3ee}.stat:nth-child(2) b{color:#a78bfa}.stat:nth-child(3) b{color:#f472b6}.stat:nth-child(4) b{color:#fbbf24}
-.stat span{font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2)}
+.stat b{display:block;font-size:2.5rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.stat:nth-child(1) b{color:var(--blue)}.stat:nth-child(2) b{color:var(--violet)}.stat:nth-child(3) b{color:#0d9488}.stat:nth-child(4) b{color:#d97706}
+.stat span{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.hero-pad{height:58px;background:#fff}
 /* marquee */
-.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.035);padding:18px 0;pointer-events:none}
-.mtrack{display:flex;gap:0;width:max-content;animation:mq 30s linear infinite}
-.mtrack span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-family:"Sora";font-weight:700;font-size:1.02rem;white-space:nowrap;color:#e6e1ff}
-.mtrack i{width:9px;height:9px;border-radius:3px;transform:rotate(45deg);background:linear-gradient(135deg,var(--cyan),var(--pink));flex:none}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:#fff;padding:22px 0;pointer-events:none}
+.mtrack{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mtrack span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-weight:800;font-size:1.02rem;letter-spacing:-.01em;white-space:nowrap;color:#8b99b5}
+.mtrack i{width:7px;height:7px;border-radius:50%;background:var(--blue);opacity:.55;flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* about */
-.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:58px;align-items:center}
-.about-copy h2{font-size:clamp(1.95rem,4vw,2.75rem);margin:20px 0;letter-spacing:-.02em}
-.about-copy p{color:var(--muted);margin-bottom:17px;font-size:1.07rem}
-.about-copy p strong{color:#fff}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.about-copy h2{font-size:clamp(1.95rem,4vw,2.8rem);margin:16px 0 18px}
+.about-copy p{color:var(--muted);margin-bottom:16px;font-size:1.07rem}
+.about-copy p strong{color:var(--ink)}
 .ticks{list-style:none;margin:26px 0 34px;padding:0;display:grid;gap:15px}
-.ticks li{display:flex;gap:14px;align-items:flex-start;font-weight:600}
-.ticks .tick{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;color:#fff;background:linear-gradient(135deg,#34d399,#0ea5e9);box-shadow:0 8px 18px rgba(52,211,153,.35)}
-.ticks .tick svg{width:14px;height:14px}
-.glance{border:1px solid var(--line);border-radius:26px;padding:40px 36px;background:linear-gradient(155deg,rgba(139,92,246,.2),rgba(34,211,238,.08) 55%,rgba(236,72,153,.14));box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.ticks li{display:flex;gap:13px;align-items:flex-start;font-weight:600}
+.ticks .tick{flex:none;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(140deg,#0d9488,#10b981)}
+.ticks .tick svg{width:13px;height:13px}
+.glance{border:1px solid var(--line);border-radius:26px;padding:42px 38px;background:linear-gradient(160deg,#fbfcff,#eef3fd);box-shadow:var(--shadow)}
 .glance h3{font-size:1.55rem}.glance>p{color:var(--muted);margin-top:10px}
 .fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
-.fact{border-radius:18px;padding:22px 18px;background:rgba(7,5,26,.55);border:1px solid var(--line)}
-.fact b{display:block;font-family:"Sora";font-size:2rem;font-weight:800;line-height:1.15}
-.fact:nth-child(1) b{color:#22d3ee}.fact:nth-child(2) b{color:#f472b6}.fact:nth-child(3) b{color:#a78bfa}.fact:nth-child(4) b{color:#fbbf24}
+.fact{border-radius:18px;padding:22px 20px;background:#fff;border:1px solid var(--line)}
+.fact b{display:block;font-size:2.05rem;font-weight:800;letter-spacing:-.03em;line-height:1.12}
+.fact:nth-child(1) b{color:var(--blue)}.fact:nth-child(2) b{color:var(--violet)}.fact:nth-child(3) b{color:#0d9488}.fact:nth-child(4) b{color:#d97706}
 .fact span{font-size:.92rem;color:var(--muted)}
-.loc{display:flex;align-items:center;gap:11px;margin-top:26px;font-weight:700}
-.loc svg{width:21px;height:21px;color:#f472b6;flex:none}
-/* cards shared */
+.loc{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:700}
+.loc svg{width:20px;height:20px;color:var(--blue);flex:none}
+</style>
+<style>
+/* cards */
 .svc-grid,.bot-grid,.work-grid,.steps,.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{border:1px solid var(--line);border-radius:24px;background:linear-gradient(165deg,var(--panel2),var(--panel));padding:30px 25px 25px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
-.card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--acc,linear-gradient(90deg,#22d3ee,#8b5cf6,#ec4899))}
-@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.35);box-shadow:0 28px 54px rgba(0,0,0,.45)}}
-.icon3d{width:62px;height:62px;display:grid;place-items:center;border-radius:18px;color:#fff;margin-bottom:20px;background:var(--acc);box-shadow:0 16px 30px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -8px 14px rgba(0,0,0,.25);transform:perspective(320px) rotateX(10deg) rotateY(-12deg);animation:iconFloat 5s ease-in-out infinite}
-@keyframes iconFloat{0%,100%{transform:perspective(320px) rotateX(10deg) rotateY(-12deg) translateY(0)}50%{transform:perspective(320px) rotateX(6deg) rotateY(-6deg) translateY(-6px)}}
-.icon3d svg{width:30px;height:30px}
-.svc .num{font-family:"Sora";font-weight:700;color:var(--muted2);font-size:.88rem;letter-spacing:.22em;margin-bottom:14px}
-.card h3{font-size:1.3rem;margin-bottom:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 26px 26px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-6px);border-color:#c3d2f2;box-shadow:0 30px 56px -28px rgba(15,35,90,.35)}}
+.icon{width:56px;height:56px;display:grid;place-items:center;border-radius:16px;margin-bottom:20px;background:var(--tint,#eff4ff);color:var(--acc,#2563eb)}
+.icon svg{width:27px;height:27px}
+.svc .num{font-weight:800;color:#b6c2da;font-size:.86rem;letter-spacing:.2em;margin-bottom:16px}
+.card h3{font-size:1.28rem;margin-bottom:10px}
 .card p{color:var(--muted);font-size:.99rem;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.tags span{font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#e9e4ff}
-.card .go{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:24px;min-height:56px;padding:14px 18px;border-radius:15px;font-weight:700;letter-spacing:.05em;color:#fff;background:var(--acc);box-shadow:0 12px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.tags span{font-size:.73rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:#43536f}
+.card .go{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:24px;min-height:56px;padding:14px 18px;border-radius:13px;font-weight:700;color:var(--blue);background:#eff4ff;transition:background .2s,color .2s}
 .card .go svg{width:16px;height:16px}
-.card .go:hover{filter:brightness(1.13)}
-.a-cyan{--acc:linear-gradient(135deg,#06b6d4,#3b82f6)}.a-vio{--acc:linear-gradient(135deg,#8b5cf6,#d946ef)}
-.a-pink{--acc:linear-gradient(135deg,#ec4899,#f97316)}.a-amber{--acc:linear-gradient(135deg,#f59e0b,#ef4444)}
-.a-green{--acc:linear-gradient(135deg,#10b981,#14b8a6)}.a-blue{--acc:linear-gradient(135deg,#38bdf8,#6366f1)}
-.a-rose{--acc:linear-gradient(135deg,#f43f5e,#a855f7)}.a-rainbow{--acc:linear-gradient(92deg,#7c3aed,#ec4899,#f97316)}
-/* products */
-.games-panel{border:1px solid var(--line);border-radius:28px;padding:52px;display:grid;grid-template-columns:auto 1fr;gap:52px;align-items:center;margin-bottom:22px;background:radial-gradient(560px 300px at 8% 0%,rgba(236,72,153,.35),transparent 62%),radial-gradient(560px 300px at 100% 110%,rgba(34,211,238,.3),transparent 62%),linear-gradient(130deg,rgba(139,92,246,.28),rgba(255,255,255,.04));box-shadow:0 30px 64px rgba(0,0,0,.4)}
-.games-num{text-align:center;padding-right:52px;border-right:1px solid var(--line)}
-.games-num b{display:block;font-family:"Sora";font-weight:800;font-size:5.6rem;line-height:1}
-.games-num span{font-size:.8rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
-.games-panel h3{font-size:1.95rem;margin-bottom:12px}
-.games-panel p{color:var(--muted);max-width:640px}
+.card .go:hover{background:var(--grad);color:#fff}
+.svc-cta{background:linear-gradient(155deg,#16235c,#0a1128);border-color:#16235c;color:#fff}
+.svc-cta p{color:#b9c6e6}.svc-cta .num{color:#5f74ad}
+.svc-cta .icon{background:rgba(255,255,255,.12);color:#fff}
+.svc-cta .go{background:#fff;color:var(--ink)}
+.svc-cta .go:hover{background:#dbe7ff;color:var(--ink)}
+.a-blue{--acc:#2563eb;--tint:#eff4ff}.a-violet{--acc:#7c3aed;--tint:#f3efff}
+.a-teal{--acc:#0d9488;--tint:#e6f7f4}.a-amber{--acc:#d97706;--tint:#fdf3e3}
+.a-green{--acc:#059669;--tint:#e7f6ef}.a-rose{--acc:#db2777;--tint:#fdeef6}
+.a-indigo{--acc:#4f46e5;--tint:#eef0ff}.a-sky{--acc:#0284c7;--tint:#e8f5fc}
+/* products (dark) */
+.dark{background:radial-gradient(820px 460px at 92% -6%,rgba(124,58,237,.42),transparent 62%),radial-gradient(720px 460px at -6% 108%,rgba(37,99,235,.4),transparent 60%),linear-gradient(180deg,#0c1430,var(--navy));color:#fff}
+.dark .head p{color:#b3c0e0}.dark .eyebrow{color:#93c5fd}
+.games-panel{display:grid;grid-template-columns:auto 1fr auto;gap:48px;align-items:center;border:1px solid rgba(148,178,255,.28);border-radius:28px;padding:50px;background:rgba(255,255,255,.045);margin-bottom:22px}
+.games-num{text-align:center;padding-right:48px;border-right:1px solid rgba(148,178,255,.25)}
+.games-num b{display:block;font-size:5.4rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.games-num span{font-size:.78rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#9fb0d8}
+.games-panel h3{font-size:1.9rem;margin-bottom:12px}
+.games-panel p{color:#b3c0e0;max-width:600px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.chips span{padding:10px 17px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(7,5,26,.45);font-weight:700;font-size:.86rem}
-.bot .avatar{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin-bottom:18px;color:#fff;background:var(--acc);box-shadow:0 16px 30px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.5);animation:iconFloat 5.5s ease-in-out infinite}
-.bot .avatar svg{width:28px;height:28px}
-.bot .handle{font-weight:700;font-size:.95rem;margin:4px 0 10px;word-break:break-all}
-.bot:nth-child(1) .handle{color:#f472b6}.bot:nth-child(2) .handle{color:#22d3ee}.bot:nth-child(3) .handle{color:#fbbf24}.bot:nth-child(4) .handle{color:#34d399}
+.chips span{padding:10px 17px;border-radius:999px;border:1px solid rgba(148,178,255,.4);background:rgba(255,255,255,.06);font-weight:700;font-size:.86rem}
+.game-tiles{display:grid;grid-template-columns:repeat(3,58px);gap:11px}
+.game-tiles .tile{border-radius:16px;box-shadow:0 18px 34px -14px rgba(0,0,0,.6)}
+.game-tiles .tile svg{width:25px;height:25px}
+.bot{background:rgba(255,255,255,.05);border-color:rgba(148,178,255,.24)}
+.bot p{color:#b3c0e0}
+@media(hover:hover) and (pointer:fine){.bot:hover{border-color:rgba(148,178,255,.55);box-shadow:0 30px 56px -28px rgba(0,0,0,.7)}}
+.bot .avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-bottom:18px;color:#fff;background:var(--accbg,linear-gradient(140deg,#0284c7,#2563eb))}
+.bot .avatar svg{width:26px;height:26px}
+.bot .handle{font-weight:700;font-size:.94rem;margin:4px 0 10px;color:#93c5fd;word-break:break-all;flex:none}
+.bot .go{background:rgba(255,255,255,.1);color:#fff}
+.bot .go:hover{background:#fff;color:var(--ink)}
 /* work */
-.work-card{padding:0}
-.work-visual{height:142px;display:grid;place-items:center;position:relative;background:var(--acc);overflow:hidden}
-.work-visual::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:26px solid rgba(255,255,255,.16);right:-70px;top:-90px}
-.work-visual::before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.16);left:-34px;bottom:-58px}
-.work-visual svg{width:56px;height:56px;color:#fff;position:relative;z-index:1;filter:drop-shadow(0 12px 16px rgba(0,0,0,.35));animation:iconFloat 6s ease-in-out infinite}
-.work-visual .wv-big{font-family:"Sora";font-weight:800;font-size:3.6rem;color:#fff;line-height:1;position:relative;z-index:1;text-shadow:0 12px 24px rgba(0,0,0,.35)}
-.work-cat{position:absolute;top:14px;left:14px;z-index:2;padding:7px 13px;border-radius:999px;background:rgba(7,5,26,.72);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.work-card{padding:0;overflow:hidden}
+.work-visual{height:156px;position:relative;display:grid;place-items:center;background:var(--vis,linear-gradient(140deg,#2563eb,#7c3aed));overflow:hidden}
+.work-visual::before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;border:30px solid rgba(255,255,255,.14);right:-78px;top:-104px}
+.work-visual::after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.13);left:-40px;bottom:-66px}
+.work-visual svg{width:54px;height:54px;color:#fff;position:relative;z-index:1}
+.work-visual .wv-big{font-size:3.5rem;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1;position:relative;z-index:1}
+.work-cat{position:absolute;top:14px;left:14px;z-index:2;padding:7px 13px;border-radius:999px;background:rgba(10,17,40,.66);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
 .work-body{padding:24px;display:flex;flex-direction:column;flex:1}
-.work-body h3{font-size:1.24rem;margin-bottom:9px}
+.work-body h3{font-size:1.22rem;margin-bottom:9px}
 .work-body p{color:var(--muted);font-size:.97rem;flex:1}
-.work-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:52px;font-weight:700;color:#f9a8d4}
+.work-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:52px;font-weight:700;color:var(--blue)}
 .work-link svg{width:15px;height:15px}
-.work-link:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.work-link:hover{text-decoration:underline;text-underline-offset:5px}
+.v-blue{--vis:linear-gradient(140deg,#1d4ed8,#38bdf8)}.v-violet{--vis:linear-gradient(140deg,#6d28d9,#c026d3)}
+.v-rose{--vis:linear-gradient(140deg,#be185d,#f97316)}.v-sky{--vis:linear-gradient(140deg,#0369a1,#2563eb)}
+.v-teal{--vis:linear-gradient(140deg,#0f766e,#34d399)}.v-indigo{--vis:linear-gradient(140deg,#3730a3,#6366f1)}
+.v-amber{--vis:linear-gradient(140deg,#b45309,#f59e0b)}.v-deep{--vis:linear-gradient(140deg,#16235c,#4f46e5)}
 /* process / why */
-.step{border-radius:24px;padding:30px 26px;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);position:relative;overflow:hidden}
-.step::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--acc)}
-.step .step-num{font-family:"Sora";font-weight:800;font-size:2.2rem;line-height:1}
-.step h3{font-size:1.28rem;margin:15px 0 9px}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 26px;position:relative}
+.step .step-num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--tint,#eff4ff);color:var(--acc,#2563eb);font-weight:800;font-size:1.02rem}
+.step h3{font-size:1.26rem;margin:18px 0 9px}
 .step p{color:var(--muted);font-size:.98rem}
+.steps{position:relative}
+@media(min-width:1081px){.steps::before{content:"";position:absolute;left:12%;right:12%;top:53px;border-top:2px dashed #c3d2f2}}
 .why-grid{margin-top:20px}
-.why .icon3d{width:56px;height:56px;border-radius:16px;margin-bottom:18px}
-.why .icon3d svg{width:27px;height:27px}
+.why .icon{width:52px;height:52px;border-radius:15px;margin-bottom:18px}
+.why .icon svg{width:25px;height:25px}
 /* trust */
-.trust-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:stretch}
-.trust-main{border:1px solid var(--line);border-radius:28px;padding:48px 44px;background:radial-gradient(520px 320px at 0% 0%,rgba(236,72,153,.32),transparent 62%),radial-gradient(520px 320px at 110% 115%,rgba(34,211,238,.28),transparent 62%),linear-gradient(150deg,rgba(139,92,246,.3),rgba(255,255,255,.04));box-shadow:0 30px 64px rgba(0,0,0,.4)}
-.trust-main .quote-mark{font-family:"Sora";font-weight:800;font-size:4rem;line-height:.5;display:block;margin-bottom:26px}
-.trust-main blockquote{margin:0;font-family:"Sora";font-weight:700;font-size:clamp(1.35rem,2.5vw,1.82rem);line-height:1.42}
-.trust-main p{color:var(--muted);margin-top:22px}
+.trust-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+.trust-main{border-radius:28px;padding:50px 46px;color:#fff;background:radial-gradient(520px 320px at 0% 0%,rgba(124,58,237,.65),transparent 62%),linear-gradient(150deg,#1b2a66,#0a1128 78%);box-shadow:var(--shadow)}
+.trust-main .quote-mark{font-size:3.6rem;font-weight:800;line-height:.45;display:block;margin-bottom:28px;color:#93c5fd}
+.trust-main blockquote{margin:0;font-weight:700;font-size:clamp(1.32rem,2.4vw,1.78rem);line-height:1.45;letter-spacing:-.015em}
+.trust-main p{color:#b9c6e6;margin-top:22px}
 .trust-cards{display:grid;gap:22px}
-.trust-card{display:flex;gap:18px;align-items:flex-start;padding:28px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(165deg,var(--panel2),var(--panel))}
-.trust-card .ticon{flex:none;width:56px;height:56px;display:grid;place-items:center;border-radius:17px;color:#fff;background:var(--acc);box-shadow:0 14px 28px rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.5)}
-.trust-card .ticon svg{width:26px;height:26px}
-.trust-card h3{font-size:1.22rem;margin-bottom:7px}
+.trust-card{display:flex;gap:18px;align-items:flex-start;padding:28px;border-radius:22px;border:1px solid var(--line);background:#fff}
+.trust-card .icon{flex:none;width:52px;height:52px;border-radius:15px;margin:0}
+.trust-card .icon svg{width:25px;height:25px}
+.trust-card h3{font-size:1.2rem;margin-bottom:7px}
 .trust-card p{color:var(--muted);font-size:.98rem}
 /* faq */
-.faq-list{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.faq-item{border:1px solid var(--line);border-radius:22px;background:linear-gradient(165deg,var(--panel2),var(--panel));padding:28px;position:relative;overflow:hidden}
-.faq-item::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--acc)}
-.faq-item h3{font-size:1.2rem;margin-bottom:10px}
-.faq-item p{color:var(--muted);font-size:.99rem}
-.faq-item a{color:#f9a8d4;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.faq-list{max-width:860px;margin-inline:auto;display:grid;gap:14px}
+.faq-item{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.faq-item summary{display:flex;align-items:center;gap:16px;min-height:68px;padding:18px 24px;font-weight:700;font-size:1.06rem;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .plus{margin-left:auto;flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#eff4ff;color:var(--blue);transition:transform .25s,background .25s}
+.faq-item summary .plus svg{width:16px;height:16px}
+.faq-item[open]{border-color:#c3d2f2;box-shadow:0 20px 42px -28px rgba(15,35,90,.35)}
+.faq-item[open] summary .plus{transform:rotate(45deg);background:var(--grad);color:#fff}
+.faq-item .faq-body{padding:0 24px 24px;color:var(--muted)}
+.faq-item a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 /* contact */
-.contact-panel{border:1px solid var(--line);border-radius:30px;padding:56px;background:radial-gradient(640px 380px at 0% 0%,rgba(34,211,238,.24),transparent 60%),radial-gradient(640px 380px at 105% 110%,rgba(236,72,153,.28),transparent 60%),linear-gradient(150deg,rgba(139,92,246,.24),rgba(255,255,255,.04));box-shadow:0 34px 70px rgba(0,0,0,.45)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.contact-copy h2{font-size:clamp(1.95rem,3.8vw,2.7rem);margin:20px 0 14px;letter-spacing:-.02em}
-.contact-copy>p{color:var(--muted);margin-bottom:30px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-copy h2{font-size:clamp(1.95rem,3.8vw,2.75rem);margin:16px 0 14px}
+.contact-copy>p{color:var(--muted);margin-bottom:30px;font-size:1.06rem}
 .contact-btns{display:grid;gap:14px}
-.cbtn{display:flex;align-items:center;gap:17px;padding:17px 20px;min-height:80px;border-radius:19px;background:rgba(7,5,26,.6);border:1px solid var(--line);transition:border-color .2s,background .2s}
-.cbtn:hover{border-color:rgba(255,255,255,.42);background:rgba(7,5,26,.85)}
-.cbtn .ci{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:15px;color:#fff;background:var(--acc);box-shadow:inset 0 2px 0 rgba(255,255,255,.5)}
-.cbtn .ci svg{width:24px;height:24px}
-.cbtn small{display:block;color:var(--muted2);font-weight:700;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase}
+.cbtn{display:flex;align-items:center;gap:17px;padding:17px 20px;min-height:82px;border-radius:18px;background:#fff;border:1px solid var(--line);transition:border-color .2s,box-shadow .2s,transform .2s}
+.cbtn:hover{border-color:#c3d2f2;box-shadow:0 22px 44px -28px rgba(15,35,90,.4);transform:translateY(-2px)}
+.cbtn .icon{flex:none;width:52px;height:52px;border-radius:15px;margin:0}
+.cbtn .icon svg{width:24px;height:24px}
+.cbtn small{display:block;color:var(--faint);font-weight:700;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
 .cbtn b{font-size:1.1rem;word-break:break-all}
-.cbtn .arrow{margin-left:auto;color:#f9a8d4;flex:none}
+.cbtn .arrow{margin-left:auto;color:#b6c2da;flex:none;width:18px;height:18px}
 .socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.socials a{display:inline-flex;align-items:center;gap:9px;padding:14px 21px;min-height:54px;border-radius:999px;border:1px solid var(--line);background:rgba(7,5,26,.5);font-weight:700}
-.socials a:hover{border-color:rgba(255,255,255,.45)}
-.socials svg{width:17px;height:17px;color:#22d3ee}
-form{display:grid;gap:16px;align-content:start}
+.socials a{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;min-height:54px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700}
+.socials a:hover{border-color:var(--blue);color:var(--blue)}
+.socials svg{width:17px;height:17px;color:var(--blue)}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:40px 38px;box-shadow:var(--shadow)}
+form{display:grid;gap:17px}
 form h3{font-size:1.55rem}
 form>p{color:var(--muted);font-size:.98rem;margin-top:-8px}
-label{display:grid;gap:8px;font-weight:700;font-size:.95rem}
-input,select,textarea{width:100%;min-height:58px;padding:15px 17px;color:#fff;background:rgba(7,5,26,.72);border:1px solid var(--line);border-radius:15px;outline:none}
-textarea{min-height:114px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(139,92,246,.35)}
-select option{background:#171136}
+label{display:grid;gap:8px;font-weight:700;font-size:.94rem}
+input,select,textarea{width:100%;min-height:58px;padding:15px 17px;color:var(--ink);background:#fbfcfe;border:1.5px solid #d5deee;border-radius:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:116px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.14);background:#fff}
 form .btn{width:100%;min-height:62px}
-footer{border-top:1px solid var(--line);background:#0a0724;padding:50px 0}
-.foot{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
-.foot p{color:var(--muted2);font-size:.94rem}
-.foot nav{display:flex;flex-wrap:wrap;gap:4px}
-.foot nav a{padding:12px 13px;min-height:48px;display:inline-flex;align-items:center;color:var(--muted);font-weight:600}
-.foot nav a:hover{color:#fff}
+/* footer */
+footer{background:linear-gradient(180deg,#0c1430,var(--navy));color:#fff;padding:76px 0 44px}
+.foot-big{font-weight:800;font-size:clamp(2.3rem,7.4vw,5.4rem);line-height:1;letter-spacing:-.03em;text-align:center;margin-bottom:56px;color:rgba(255,255,255,.14)}
+.foot-grid{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:48px;padding-bottom:44px;border-bottom:1px solid rgba(148,178,255,.22)}
+.foot-grid .brand-name small{color:#7e90bd}
+.foot-grid p{color:#a9b8dc;margin-top:16px;max-width:380px}
+.foot-grid h3{font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:#7e90bd;margin-bottom:14px}
+.foot-grid nav{display:grid;gap:2px;align-content:start}
+.foot-grid nav a,.foot-contact a,.foot-contact span{display:flex;align-items:center;min-height:48px;padding:8px 6px;color:#c3cdea;font-weight:600;border-radius:10px}
+.foot-grid nav a:hover,.foot-contact a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.foot-contact{display:grid;align-content:start}
+.foot{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding-top:30px}
+.foot p{color:#7e90bd;font-size:.93rem}
+.to-top{display:inline-flex;align-items:center;gap:9px;min-height:54px;padding:13px 26px;border-radius:999px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(148,178,255,.4)}
+.to-top:hover{background:rgba(255,255,255,.18)}
+.to-top svg{width:16px;height:16px}
 .mobile-bar{display:none}
-@media(max-width:1080px){.svc-grid,.bot-grid,.work-grid,.steps,.why-grid{grid-template-columns:repeat(2,1fr)}.nav nav a{padding:12px 8px;font-size:.93rem}.scene{height:470px}}
+@media(max-width:1080px){
+ .svc-grid,.bot-grid,.work-grid,.steps,.why-grid{grid-template-columns:repeat(2,1fr)}
+ .nav nav a{padding:12px 8px;font-size:.92rem}
+ .games-panel{grid-template-columns:auto 1fr}.game-tiles{display:none}
+ .stage{height:500px}
+}
 @media(max-width:880px){
- section{padding:74px 0}.nav nav{display:none}.nav .btn{margin-left:auto}
- .hero{padding:122px 0 68px}.hero-grid{grid-template-columns:1fr;gap:10px}
- .scene{height:400px;max-width:520px;width:100%;margin-inline:auto}
- .cube-wrap{width:150px;height:150px;margin:-75px}
- .f1{transform:translateZ(75px)}.f2{transform:rotateY(90deg) translateZ(75px)}.f3{transform:rotateY(180deg) translateZ(75px)}
- .f4{transform:rotateY(-90deg) translateZ(75px)}.f5{transform:rotateX(90deg) translateZ(75px)}.f6{transform:rotateX(-90deg) translateZ(75px)}
- .face .big{font-size:1.9rem}.ring1{width:330px;height:330px;margin:-165px}.ring2{width:262px;height:262px;margin:-131px}
- .about-grid,.contact-grid,.trust-grid{grid-template-columns:1fr;gap:40px}
- .contact-panel{padding:38px 24px}.trust-main{padding:38px 28px}
+ section{padding:76px 0}
+ .nav nav{display:none}.nav .btn{margin-left:auto}
+ .hero{padding:126px 0 0}
+ .hero-grid{grid-template-columns:1fr;gap:26px}
+ .stage{height:460px;max-width:540px;width:100%;margin-inline:auto}
+ .about-grid,.contact-grid,.trust-grid{grid-template-columns:1fr;gap:42px}
  .games-panel{grid-template-columns:1fr;gap:26px;padding:40px 28px;text-align:center}
- .games-num{padding-right:0;border-right:0;border-bottom:1px solid var(--line);padding-bottom:24px}
+ .games-num{padding-right:0;border-right:0;border-bottom:1px solid rgba(148,178,255,.25);padding-bottom:24px}
  .games-panel p{margin-inline:auto}.chips{justify-content:center}
- .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;background:rgba(9,6,34,.96);backdrop-filter:blur(14px);border-top:1px solid rgba(167,139,250,.5);padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- .mobile-bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:15px;font-weight:700;font-size:.98rem;color:#fff}
+ .trust-main{padding:40px 30px}
+ .foot-grid{grid-template-columns:1fr 1fr;gap:36px}
+ .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -12px 34px -18px rgba(15,35,90,.4);padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .mobile-bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:14px;font-weight:700;font-size:.98rem}
  .mobile-bar svg{width:19px;height:19px;flex:none}
- .mb-call{background:linear-gradient(135deg,#0891b2,#2563eb)}
- .mb-wa{background:linear-gradient(135deg,#059669,#16a34a);box-shadow:0 10px 24px rgba(22,163,74,.4)}
- .mb-enq{background:linear-gradient(135deg,#db2777,#9333ea)}
+ .mb-call{background:#eff4ff;color:var(--blue)}
+ .mb-wa{background:linear-gradient(140deg,#059669,#16a34a);color:#fff;box-shadow:0 12px 26px -10px rgba(22,163,74,.7)}
+ .mb-enq{background:var(--grad);color:#fff}
  body{padding-bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media(max-width:560px){
- .svc-grid,.bot-grid,.work-grid,.steps,.why-grid,.faq-list{grid-template-columns:1fr}
+ .wrap{width:calc(100% - 36px)}
+ .svc-grid,.bot-grid,.work-grid,.steps,.why-grid{grid-template-columns:1fr}
  .brand-name{font-size:1.04rem}.brand-name small{display:none}.logo{width:43px;height:43px}
  .nav{gap:12px}.nav .btn{padding:10px 16px;font-size:.82rem}
- .hero h1{font-size:2.3rem}.hero .lede{font-size:1.05rem}
+ .hero h1{font-size:2.42rem}.hero .lede{font-size:1.06rem}
+ .eyebrow{font-size:.68rem;letter-spacing:.16em}
  .hero-cta{gap:12px}.hero-cta .btn{flex:1 1 100%}
- .scene{height:360px}.chip3d{padding:10px 13px}.chip3d .ci{width:36px;height:36px}.chip3d b{font-size:.96rem}
- .c-games{top:26px}.c-bots{top:74px}.c-ai{bottom:48px;left:0}.c-web{bottom:8px;right:0}
- .stats{grid-template-columns:repeat(2,1fr);margin-top:46px}
+ .stage{height:420px}
+ .browser{width:84%;top:52px}.dash{grid-template-columns:1fr;min-height:0}.dash-side{display:none}
+ .dash-main{padding:18px}.bars{height:62px}
+ .phone{width:158px;bottom:0}.screen{padding:13px 11px 11px}.tile svg{width:17px;height:17px}
+ .float-card{padding:11px 14px 11px 11px}.float-card .fi{width:37px;height:37px}
+ .fc-games{left:0;bottom:118px}.fc-bots{right:2px;top:0}
+ .stats{grid-template-columns:repeat(2,1fr);margin-top:52px}
  .stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
- .glance{padding:32px 24px}.cbtn b{font-size:1rem}.games-num b{font-size:4.4rem}
+ .stat b{font-size:2.15rem}
+ .glance{padding:32px 24px}.form-card{padding:32px 24px}
+ .cbtn b{font-size:1rem}.games-num b{font-size:4.3rem}
+ .foot-grid{grid-template-columns:1fr;gap:32px}
+ .faq-item summary{padding:16px 18px}.faq-item .faq-body{padding:0 18px 20px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
- .js .rv{opacity:1;transform:none}
- .cube{transform:rotateX(-18deg) rotateY(-28deg)}
 }
-
-/* ===== Ultra-premium layer ===== */
-:root{--bg:#050318;--max:1220px}
-html{scrollbar-color:#8b5cf6 #0a0724}
-::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#0a0724}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#22d3ee,#8b5cf6,#ec4899,#f59e0b);border-radius:8px;border:2px solid #0a0724}
-body{background:linear-gradient(180deg,#070422,#050318 40%,#06031d)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 560px at 88% -6%,rgba(236,72,153,.16),transparent 62%),radial-gradient(900px 560px at -6% 22%,rgba(34,211,238,.13),transparent 60%),radial-gradient(900px 620px at 50% 108%,rgba(139,92,246,.17),transparent 64%)}
-:focus-visible{outline:3px solid #22d3ee;outline-offset:3px;border-radius:8px}
-#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:200;pointer-events:none;background:linear-gradient(90deg,#22d3ee,#8b5cf6,#ec4899,#f59e0b);box-shadow:0 0 14px rgba(236,72,153,.8);border-radius:0 4px 4px 0}
-section{padding:112px 0}
-.band{border:none;background:linear-gradient(180deg,rgba(139,92,246,.09),rgba(34,211,238,.035) 55%,rgba(236,72,153,.06))}
-.grad{background-size:220% auto;animation:gradShift 7s ease-in-out infinite alternate}
+</style>
+<style>
+/* ===== 3D animation layer ===== */
+/* animated gradients */
+.grad{background:linear-gradient(92deg,#60a5fa,#a78bfa,#f472b6,#60a5fa);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:gradShift 6s ease-in-out infinite alternate}
 @keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
-.eyebrow{background:linear-gradient(rgba(20,14,54,.85),rgba(20,14,54,.85)) padding-box,linear-gradient(92deg,#22d3ee,#8b5cf6,#ec4899) border-box;border:1px solid transparent;box-shadow:0 8px 24px rgba(139,92,246,.28)}
-.head{margin-bottom:62px}.head h2{font-size:clamp(2.15rem,5vw,3.45rem);letter-spacing:-.03em}
-.head p{font-size:1.14rem}
-header{background:rgba(6,3,26,.82);box-shadow:0 14px 40px rgba(0,0,0,.35)}
-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#22d3ee,#8b5cf6,#ec4899,#f59e0b,transparent);background-size:200% auto;animation:gradShift 8s linear infinite alternate;pointer-events:none}
-.logo{background-size:220% auto;animation:gradShift 6s ease-in-out infinite alternate;box-shadow:0 12px 30px rgba(236,72,153,.5),0 0 22px rgba(139,92,246,.45),inset 0 1px 0 rgba(255,255,255,.55)}
-.brand-name{letter-spacing:-.01em}
-.btn{position:relative;overflow:hidden}
-.btn::after{content:"";position:absolute;top:0;bottom:0;left:-90%;width:55%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .65s ease;pointer-events:none}
-@media(hover:hover) and (pointer:fine){.btn:hover::after{left:135%}}
-.btn-main{background-size:220% auto;animation:gradShift 6s ease-in-out infinite alternate;box-shadow:0 16px 38px rgba(236,72,153,.42),0 6px 18px rgba(124,58,237,.4),inset 0 1px 0 rgba(255,255,255,.5)}
-.btn-ghost{backdrop-filter:blur(8px)}
-/* hero */
-.hero{padding:172px 0 92px}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(167,139,250,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.07) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(75% 70% at 50% 38%,#000 30%,transparent 78%);mask-image:radial-gradient(75% 70% at 50% 38%,#000 30%,transparent 78%)}
-.hero .wrap{position:relative;z-index:2}
-.hero h1{font-size:clamp(2.75rem,6.2vw,4.65rem);letter-spacing:-.035em;text-shadow:0 10px 44px rgba(139,92,246,.35)}
-.hero .lede{font-size:1.22rem;line-height:1.72}
-.hero-cta .btn{min-height:66px;border-radius:18px}
-.hero-note span{padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);backdrop-filter:blur(8px)}
-.scene{height:560px;transition:transform .35s ease-out;will-change:transform}
-.glow{width:440px;height:440px;background:radial-gradient(circle,rgba(167,139,250,.6),rgba(236,72,153,.26) 46%,rgba(34,211,238,.1) 62%,transparent 72%)}
-.gridfloor{position:absolute;left:50%;bottom:-46px;width:600px;height:240px;transform:translateX(-50%) rotateX(69deg);transform-origin:center;background:linear-gradient(rgba(34,211,238,.4) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(236,72,153,.38) 1.5px,transparent 1.5px);background-size:42px 42px;-webkit-mask-image:radial-gradient(62% 62% at 50% 50%,#000 25%,transparent 75%);mask-image:radial-gradient(62% 62% at 50% 50%,#000 25%,transparent 75%);animation:floorMove 3.2s linear infinite;opacity:.75}
-@keyframes floorMove{to{background-position:0 42px,0 0}}
-.pedestal{position:absolute;left:50%;bottom:44px;width:330px;height:64px;margin-left:-165px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(236,72,153,.5),rgba(139,92,246,.28) 52%,transparent 72%);filter:blur(6px);animation:pedPulse 6s ease-in-out infinite}
-@keyframes pedPulse{0%,100%{transform:scaleX(.9);opacity:.75}50%{transform:scaleX(1.06);opacity:1}}
-.beam{position:absolute;top:-30px;width:2px;height:480px;border-radius:2px;background:linear-gradient(180deg,transparent,rgba(34,211,238,.75),transparent);filter:blur(1px);opacity:.55;animation:beamPulse 5s ease-in-out infinite}
-.beam1{left:22%;transform:rotate(23deg)}.beam2{right:20%;transform:rotate(-21deg);background:linear-gradient(180deg,transparent,rgba(236,72,153,.75),transparent);animation-delay:-2.4s}
-@keyframes beamPulse{0%,100%{opacity:.25}50%{opacity:.7}}
-.ring{box-shadow:0 0 26px rgba(139,92,246,.22) inset}
-.ring3{width:500px;height:500px;margin:-250px;border-top-color:rgba(245,158,11,.55);border-bottom-color:rgba(52,211,153,.5);animation:spin 30s linear infinite;opacity:.75}
-.odot{position:absolute;left:50%;top:-8px;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#22d3ee 55%,#0369a1);box-shadow:0 0 18px #22d3ee}
-.ring2 .odot{background:radial-gradient(circle at 32% 28%,#fff,#ec4899 55%,#9d174d);box-shadow:0 0 18px #ec4899}
-.ring3 .odot{width:11px;height:11px;top:-6px;background:radial-gradient(circle at 32% 28%,#fff,#f59e0b 55%,#b45309);box-shadow:0 0 16px #f59e0b}
-.wire-wrap{position:absolute;left:50%;top:50%;width:286px;height:286px;margin:-143px;transform-style:preserve-3d;animation:floaty 9s ease-in-out infinite reverse;z-index:1}
-.wire{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:wireSpin 30s linear infinite}
-@keyframes wireSpin{from{transform:rotateX(-24deg) rotateY(360deg)}to{transform:rotateX(-24deg) rotateY(0)}}
-.wface{position:absolute;inset:0;border-radius:38px;border:1.5px solid rgba(196,181,253,.5);background:rgba(139,92,246,.045);box-shadow:inset 0 0 40px rgba(139,92,246,.12)}
-.wf1{transform:translateZ(143px)}.wf2{transform:rotateY(90deg) translateZ(143px);border-color:rgba(103,232,249,.5)}
-.wf3{transform:rotateY(180deg) translateZ(143px);border-color:rgba(249,168,212,.5)}.wf4{transform:rotateY(-90deg) translateZ(143px);border-color:rgba(252,211,77,.45)}
-.wf5{transform:rotateX(90deg) translateZ(143px)}.wf6{transform:rotateX(-90deg) translateZ(143px)}
-.core{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px;border-radius:50%;z-index:1;background:radial-gradient(circle at 34% 28%,#fff,#f9a8d4 34%,#ec4899 58%,#7c3aed 88%);box-shadow:0 0 54px rgba(236,72,153,.85),0 0 110px rgba(139,92,246,.55);animation:corePulse 4.5s ease-in-out infinite}
-@keyframes corePulse{0%,100%{transform:scale(.92)}50%{transform:scale(1.1)}}
-.cube-wrap{z-index:2}
-.face{border-color:rgba(255,255,255,.65)}
-.face::before{content:"";position:absolute;inset:0;border-radius:26px;background:linear-gradient(150deg,rgba(255,255,255,.42),transparent 42%),radial-gradient(rgba(255,255,255,.28) 1.2px,transparent 1.3px);background-size:auto,17px 17px;pointer-events:none}
-.face>div{position:relative;z-index:1;text-shadow:0 6px 20px rgba(0,0,0,.4)}
-.f1{background:linear-gradient(145deg,rgba(34,211,238,.8),rgba(59,130,246,.8))}
-.f2{background:linear-gradient(145deg,rgba(139,92,246,.82),rgba(217,70,239,.8))}
-.f3{background:linear-gradient(145deg,rgba(236,72,153,.82),rgba(249,115,22,.8))}
-.f4{background:linear-gradient(145deg,rgba(245,158,11,.82),rgba(234,88,12,.8))}
-.f5{background:linear-gradient(145deg,rgba(52,211,153,.8),rgba(20,184,166,.8))}
-.f6{background:linear-gradient(145deg,rgba(56,189,248,.8),rgba(139,92,246,.82))}
-.chip3d{background:rgba(18,12,50,.72);border-color:rgba(255,255,255,.34);box-shadow:0 24px 48px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45)}
-.c-games{box-shadow:0 24px 48px rgba(236,72,153,.3),inset 0 1px 0 rgba(255,255,255,.45)}
-.c-bots{box-shadow:0 24px 48px rgba(34,211,238,.28),inset 0 1px 0 rgba(255,255,255,.45)}
-.c-ai{box-shadow:0 24px 48px rgba(139,92,246,.34),inset 0 1px 0 rgba(255,255,255,.45)}
-.c-web{box-shadow:0 24px 48px rgba(52,211,153,.28),inset 0 1px 0 rgba(255,255,255,.45)}
-.o4{width:24px;height:24px;left:8%;bottom:120px;background:radial-gradient(circle at 32% 28%,#ddd6fe,#8b5cf6 55%,#4c1d95);animation-delay:-1.2s}
-.o5{width:19px;height:19px;right:9%;bottom:150px;background:radial-gradient(circle at 32% 28%,#fef3c7,#f59e0b 55%,#92400e);animation-delay:-3.4s}
-.spark{position:absolute;width:13px;height:13px;z-index:2;background:linear-gradient(135deg,#fff,#f9a8d4);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);animation:sparkTw 3.4s ease-in-out infinite;filter:drop-shadow(0 0 9px rgba(249,168,212,.9))}
-.sp1{left:13%;top:120px}.sp2{right:12%;top:66px;animation-delay:-1.1s;width:10px;height:10px}.sp3{left:24%;bottom:96px;animation-delay:-2.2s;width:9px;height:9px}.sp4{right:24%;top:150px;animation-delay:-.6s}
-@keyframes sparkTw{0%,100%{transform:scale(.55) rotate(0);opacity:.45}50%{transform:scale(1.25) rotate(45deg);opacity:1}}
-.stats{border:1px solid transparent;background:linear-gradient(rgba(18,12,50,.78),rgba(18,12,50,.78)) padding-box,linear-gradient(92deg,#22d3ee,#8b5cf6,#ec4899,#f59e0b) border-box;box-shadow:0 30px 64px rgba(0,0,0,.45),0 0 40px rgba(139,92,246,.18);border-radius:26px}
-.stat b{font-size:2.65rem;text-shadow:0 0 26px currentColor}
-.marquee{padding:24px 0;background:linear-gradient(90deg,rgba(34,211,238,.08),rgba(139,92,246,.1),rgba(236,72,153,.09),rgba(245,158,11,.07))}
-.mtrack span{font-size:1.16rem;letter-spacing:.02em}
-.mtrack span:nth-child(even){color:transparent;-webkit-text-stroke:1.1px rgba(216,204,255,.8)}
-/* dividers */
-.divider{position:relative;width:min(var(--max),100% - 40px);height:1px;margin:0 auto;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(34,211,238,.6),rgba(139,92,246,.75),rgba(236,72,153,.6),transparent);background-size:200% auto;animation:gradShift 7s linear infinite alternate}
-.divider i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:3px;background:linear-gradient(135deg,#22d3ee,#ec4899);box-shadow:0 0 18px rgba(236,72,153,.85);animation:diamondSpin 6s linear infinite}
-@keyframes diamondSpin{from{transform:rotate(45deg)}to{transform:rotate(405deg)}}
-.divider::after{content:"";position:absolute;top:-3.5px;left:0;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 16px 4px rgba(34,211,238,.75);animation:travel 7s ease-in-out infinite alternate}
-@keyframes travel{from{left:2%}to{left:97%}}
-/* glass cards */
-.card,.step,.faq-item,.trust-card{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04) 46%,rgba(139,92,246,.07));border-color:rgba(255,255,255,.17);box-shadow:0 22px 48px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(10px)}
-.card::after{content:"";position:absolute;top:0;bottom:0;left:-90%;width:52%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);transition:left .75s ease;pointer-events:none;z-index:2}
+.btn-main{position:relative;overflow:hidden;background:linear-gradient(92deg,#2563eb,#7c3aed,#db2777,#2563eb);background-size:240% 100%;animation:gradShift 7s ease-in-out infinite alternate}
+.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.45) 50%,transparent 62%);transform:translateX(-130%);pointer-events:none}
+@media(hover:hover) and (pointer:fine){.btn-main:hover::after{transform:translateX(130%);transition:transform .8s ease}}
+.logo{background:linear-gradient(135deg,#2563eb,#7c3aed,#db2777,#2563eb);background-size:240% 240%;animation:gradShift 7s ease-in-out infinite alternate,logoFlip 8s ease-in-out infinite}
+@keyframes logoFlip{0%,72%,100%{transform:perspective(400px) rotateY(0)}86%{transform:perspective(400px) rotateY(360deg)}}
+.games-num b{background:linear-gradient(92deg,#93c5fd,#c4b5fd,#f9a8d4,#93c5fd);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradShift 6s ease-in-out infinite alternate}
+/* hero entrance (copy only — buttons never shift) */
+.hero .eyebrow,.hero h1,.hero .lede{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) backwards}
+.hero h1{animation-delay:.12s}.hero .lede{animation-delay:.26s}
+@keyframes heroIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+/* hero atmosphere: drifting grid + moving glow orbs */
+.hero::before{animation:gridDrift 26s linear infinite}
+@keyframes gridDrift{to{background-position:56px 56px,56px 56px}}
+.hero::after{content:"";position:absolute;inset:-12% -6%;pointer-events:none;background:radial-gradient(520px 360px at 18% 22%,rgba(56,189,248,.30),transparent 65%),radial-gradient(620px 420px at 84% 30%,rgba(219,39,119,.26),transparent 65%),radial-gradient(460px 340px at 62% 88%,rgba(124,58,237,.34),transparent 65%);animation:orbDrift 16s ease-in-out infinite alternate}
+@keyframes orbDrift{from{transform:translate3d(-2.5%,-1.5%,0) scale(1)}to{transform:translate3d(2.5%,2%,0) scale(1.08)}}
+.hero .wrap{z-index:2}
+/* 3D stage + mouse parallax (desktop only, set from JS) */
+.stage{transform:perspective(1400px) rotateY(calc(var(--px,0)*3.5deg)) rotateX(calc(var(--py,0)*-2.5deg));transition:transform .45s ease-out}
+.stage::before{animation:stageGlow 7s ease-in-out infinite alternate}
+@keyframes stageGlow{from{opacity:.75;transform:scale(.97)}to{opacity:1;transform:scale(1.05)}}
+.scene3d{position:absolute;inset:0;z-index:0;transform:translate3d(calc(var(--px,0)*18px),calc(var(--py,0)*13px),0);transition:transform .45s ease-out}
+.orbit{position:absolute;right:-34px;bottom:64px;width:302px;height:302px;border-radius:50%;border:1.5px dashed rgba(147,197,253,.45);animation:orbitSpin 30s linear infinite}
+.orbit::after{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,#38bdf8 45%,#1d4ed8);box-shadow:0 0 18px 4px rgba(56,189,248,.75)}
+.orbit::before{content:"";position:absolute;bottom:26px;left:22px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,#f472b6 45%,#be185d);box-shadow:0 0 14px 3px rgba(244,114,182,.7)}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+/* rotating 3D cube */
+.cube-wrap{position:absolute;left:43%;top:-16px;width:58px;height:58px;perspective:520px;animation:cubeBob 5.5s ease-in-out infinite alternate;z-index:2}
+@keyframes cubeBob{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:cubeSpin 13s linear infinite}
+@keyframes cubeSpin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.face{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.45);font-weight:800;font-size:.92rem;color:#fff;letter-spacing:.04em}
+.f-front{transform:translateZ(29px);background:linear-gradient(140deg,rgba(37,99,235,.88),rgba(124,58,237,.88))}
+.f-back{transform:rotateY(180deg) translateZ(29px);background:linear-gradient(140deg,rgba(219,39,119,.85),rgba(249,115,22,.85))}
+.f-right{transform:rotateY(90deg) translateZ(29px);background:linear-gradient(140deg,rgba(2,132,199,.85),rgba(56,189,248,.85))}
+.f-left{transform:rotateY(-90deg) translateZ(29px);background:linear-gradient(140deg,rgba(13,148,136,.85),rgba(52,211,153,.85))}
+.f-top{transform:rotateX(90deg) translateZ(29px);background:linear-gradient(140deg,rgba(167,139,250,.9),rgba(96,165,250,.9))}
+.f-bottom{transform:rotateX(-90deg) translateZ(29px);background:linear-gradient(140deg,rgba(217,119,6,.85),rgba(245,158,11,.85))}
+/* floating 3D shapes */
+.orb{position:absolute;border-radius:50%;z-index:1}
+.orb-pink{left:-16px;top:118px;width:46px;height:46px;background:radial-gradient(circle at 30% 26%,#fff 0,#f9a8d4 26%,#db2777 62%,#831843 100%);box-shadow:0 22px 34px -12px rgba(219,39,119,.75),inset -6px -8px 16px rgba(0,0,0,.28);animation:shapeFloat 6s ease-in-out infinite alternate}
+.orb-teal{left:47%;bottom:2px;width:30px;height:30px;background:radial-gradient(circle at 30% 26%,#fff 0,#5eead4 28%,#0d9488 64%,#134e4a 100%);box-shadow:0 18px 28px -10px rgba(13,148,136,.8),inset -5px -7px 13px rgba(0,0,0,.28);animation:shapeFloat 5s ease-in-out -2s infinite alternate}
+.torus{position:absolute;left:7%;top:2px;width:36px;height:36px;border-radius:50%;border:10px solid #8b5cf6;box-shadow:0 16px 28px -10px rgba(124,58,237,.8),inset 0 3px 6px rgba(255,255,255,.55);animation:torusFlip 7s ease-in-out infinite;z-index:1}
+@keyframes torusFlip{0%,100%{transform:perspective(420px) rotateX(18deg) rotateY(-24deg) translateY(0)}50%{transform:perspective(420px) rotateX(64deg) rotateY(38deg) translateY(-13px)}}
+.pyramid{position:absolute;right:2px;top:152px;width:42px;height:38px;background:linear-gradient(150deg,#fde68a,#f59e0b 55%,#b45309);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 16px 18px rgba(245,158,11,.55));animation:shapeFloat 6.5s ease-in-out -1s infinite alternate;z-index:1}
+@keyframes shapeFloat{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-16px) rotate(7deg)}}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(147,197,253,.9);animation:twinkle 2.8s ease-in-out infinite;z-index:1}
+.s1{left:20%;top:26px}.s2{left:66%;top:64px;animation-delay:-.7s}.s3{left:4%;top:238px;animation-delay:-1.3s}
+.s4{right:12%;top:238px;animation-delay:-1.9s}.s5{left:34%;bottom:44px;animation-delay:-.4s}.s6{right:38%;top:12px;animation-delay:-2.3s}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.35)}}
+/* mockups in motion */
+.browser{animation:browserSway 9s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes browserSway{from{transform:perspective(1200px) rotateY(8deg) rotateX(2deg) translateY(0)}to{transform:perspective(1200px) rotateY(2.5deg) rotateX(-1.5deg) translateY(-11px)}}
+.browser::after,.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.20) 50%,transparent 60%);transform:translateX(-140%);animation:shineSweep 6s ease-in-out infinite;pointer-events:none}
+.screen{position:relative}
+.screen::after{animation-delay:-3s}
+@keyframes shineSweep{0%,52%{transform:translateX(-140%)}82%,100%{transform:translateX(140%)}}
+.bars i{transform-origin:50% 100%;animation:barGrow 1.15s cubic-bezier(.2,.8,.3,1.15) backwards}
+.bars i:nth-child(1){animation-delay:.35s}.bars i:nth-child(2){animation-delay:.45s}.bars i:nth-child(3){animation-delay:.55s}
+.bars i:nth-child(4){animation-delay:.65s}.bars i:nth-child(5){animation-delay:.75s}.bars i:nth-child(6){animation-delay:.85s}
+.bars i:nth-child(7){animation-delay:.95s}.bars i:nth-child(8){animation-delay:1.05s}.bars i:nth-child(9){animation-delay:1.15s}
+@keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.phone{animation:phoneFloat 6.5s ease-in-out infinite}
+@keyframes phoneFloat{0%,100%{transform:perspective(1100px) rotateY(-10deg) rotateX(2deg) translateY(0)}50%{transform:perspective(1100px) rotateY(-5deg) rotateX(-1deg) translateY(-14px)}}
+.tiles .tile{animation:tilePop .7s cubic-bezier(.2,.9,.3,1.4) backwards}
+.tiles .tile:nth-child(1){animation-delay:.5s}.tiles .tile:nth-child(2){animation-delay:.62s}.tiles .tile:nth-child(3){animation-delay:.74s}
+.tiles .tile:nth-child(4){animation-delay:.86s}.tiles .tile:nth-child(5){animation-delay:.98s}.tiles .tile:nth-child(6){animation-delay:1.1s}
+@keyframes tilePop{from{opacity:0;transform:scale(.4) rotate(-14deg)}to{opacity:1;transform:none}}
+.screen .pbar i{animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 3px rgba(52,211,153,.25)}50%{box-shadow:0 0 0 7px rgba(52,211,153,.08)}}
+.float-card{animation:cardFloat 5.6s ease-in-out infinite}
+.fc-bots{animation-delay:-2.4s}
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1.2deg)}}
+.stats{animation:statsIn 1s cubic-bezier(.2,.8,.3,1) .55s backwards}
+@keyframes statsIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine){.stat b{transition:transform .3s}.stat:hover b{transform:scale(1.12) rotate(-2deg)}}
+/* scroll reveal in 3D — content is visible by default; JS only adds the entrance animation as each block approaches the viewport, so nothing can ever stay hidden */
+.reveal.in{animation:rise3d .95s cubic-bezier(.2,.75,.25,1) backwards;animation-delay:var(--d,0s)}
+@keyframes rise3d{from{opacity:0;transform:perspective(950px) translateY(44px) rotateX(11deg) scale(.98)}to{opacity:1;transform:none}}
+/* 3D tilt + glare on cards (desktop pointer only) */
+.card,.step,.trust-card{position:relative}
+.card::before,.step::before,.trust-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(147,197,253,.28),transparent 62%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
 @media(hover:hover) and (pointer:fine){
- .card:hover::after{left:135%}
- .step,.faq-item,.trust-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
- .step:hover,.faq-item:hover,.trust-card:hover{transform:translateY(-7px);border-color:rgba(255,255,255,.36);box-shadow:0 30px 58px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.28)}
+ .card:hover,.step:hover,.trust-card:hover{transform:perspective(920px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+ .card:hover::before,.step:hover::before,.trust-card:hover::before{opacity:1}
+ .glance,.games-panel,.trust-main{transition:transform .3s ease,box-shadow .3s ease}
+ .glance:hover,.games-panel:hover,.trust-main:hover{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+ .card .icon,.card .avatar,.trust-card .icon,.cbtn .icon{transition:transform .65s cubic-bezier(.2,.7,.3,1.2)}
+ .card:hover .icon,.card:hover .avatar,.trust-card:hover .icon,.cbtn:hover .icon{transform:perspective(420px) rotateY(360deg) scale(1.08)}
+ .fact{transition:transform .3s,box-shadow .3s}
+ .fact:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 22px 38px -24px rgba(15,35,90,.45)}
+ .chips span{transition:transform .25s,background .25s}
+ .chips span:hover{transform:translateY(-4px) rotate(-1.5deg);background:rgba(255,255,255,.16)}
+ .ticks li{transition:transform .25s}
+ .ticks li:hover{transform:translateX(6px)}
+ .socials a{transition:transform .25s,border-color .25s,color .25s}
+ .socials a:hover{transform:translateY(-3px)}
 }
-.card::before{height:5px;box-shadow:0 3px 16px rgba(236,72,153,.35)}
-.card h3{letter-spacing:-.015em}
-.icon3d{width:68px;height:68px;border-radius:20px;box-shadow:0 20px 38px rgba(0,0,0,.45),0 0 26px rgba(139,92,246,.25),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -10px 16px rgba(0,0,0,.28)}
-.card .go{position:relative;overflow:hidden;min-height:60px}
-.tags span{background:rgba(255,255,255,.07)}
-.glance,.games-panel,.trust-main,.contact-panel{position:relative;overflow:hidden;border:1px solid transparent}
-.glance{background:linear-gradient(155deg,rgba(38,26,92,.92),rgba(14,20,58,.92) 55%,rgba(52,18,66,.92)) padding-box,linear-gradient(135deg,#22d3ee,#8b5cf6,#ec4899) border-box;box-shadow:0 34px 70px rgba(0,0,0,.45),0 0 46px rgba(139,92,246,.16)}
-.games-panel{background:radial-gradient(560px 300px at 8% 0%,rgba(236,72,153,.34),transparent 62%),radial-gradient(560px 300px at 100% 110%,rgba(34,211,238,.3),transparent 62%),linear-gradient(130deg,rgba(44,30,104,.94),rgba(16,12,48,.94)) padding-box,linear-gradient(120deg,#ec4899,#8b5cf6,#22d3ee) border-box;box-shadow:0 34px 72px rgba(0,0,0,.46),0 0 50px rgba(236,72,153,.16)}
-.trust-main{background:radial-gradient(520px 320px at 0% 0%,rgba(236,72,153,.32),transparent 62%),radial-gradient(520px 320px at 110% 115%,rgba(34,211,238,.28),transparent 62%),linear-gradient(150deg,rgba(44,30,104,.94),rgba(16,12,48,.94)) padding-box,linear-gradient(130deg,#f59e0b,#ec4899,#8b5cf6) border-box;box-shadow:0 34px 72px rgba(0,0,0,.46)}
-.contact-panel{background:radial-gradient(640px 380px at 0% 0%,rgba(34,211,238,.24),transparent 60%),radial-gradient(640px 380px at 105% 110%,rgba(236,72,153,.28),transparent 60%),linear-gradient(150deg,rgba(36,26,92,.95),rgba(13,10,44,.95)) padding-box,linear-gradient(120deg,#22d3ee,#8b5cf6,#ec4899,#f59e0b) border-box;box-shadow:0 38px 80px rgba(0,0,0,.5),0 0 56px rgba(139,92,246,.18)}
-.fact{background:rgba(7,5,26,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-.fact b{text-shadow:0 0 22px currentColor}
-.games-num b{font-size:6.4rem;filter:drop-shadow(0 12px 30px rgba(236,72,153,.4))}
-.chips span{backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-.work-visual{height:158px}
-.work-visual svg,.work-visual .wv-big{filter:drop-shadow(0 16px 22px rgba(0,0,0,.42))}
-.step .step-num{font-size:2.6rem}
-.cbtn{box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-@media(hover:hover) and (pointer:fine){.cbtn{transition:transform .25s,border-color .25s,background .25s}.cbtn:hover{transform:translateX(5px)}}
-input,select,textarea{border-radius:16px}
-input:focus,select:focus,textarea:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.28),0 0 24px rgba(139,92,246,.3)}
-/* footer */
-footer{position:relative;overflow:hidden;background:linear-gradient(180deg,#0a0726,#050318);padding:74px 0 46px}
-footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#22d3ee,#8b5cf6,#ec4899,#f59e0b,transparent);background-size:200% auto;animation:gradShift 8s linear infinite alternate}
-footer::after{content:"";position:absolute;left:50%;top:-190px;width:760px;height:380px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(139,92,246,.32),rgba(236,72,153,.12) 55%,transparent 72%);pointer-events:none}
+/* living sections */
+.soft{background:radial-gradient(720px 420px at 8% 0%,rgba(37,99,235,.08),transparent 62%),radial-gradient(720px 420px at 96% 100%,rgba(124,58,237,.09),transparent 62%),var(--soft)}
+.dark{position:relative;overflow:hidden}
+.dark::before,.dark::after{content:"";position:absolute;width:560px;height:560px;border-radius:50%;pointer-events:none;filter:blur(10px)}
+.dark::before{top:-260px;right:-160px;background:radial-gradient(closest-side,rgba(124,58,237,.5),transparent);animation:orbDrift 15s ease-in-out infinite alternate}
+.dark::after{bottom:-300px;left:-180px;background:radial-gradient(closest-side,rgba(37,99,235,.5),transparent);animation:orbDrift 18s ease-in-out infinite alternate-reverse}
+.dark .wrap{position:relative;z-index:1}
+.game-tiles .tile{animation:tileFloat 4.6s ease-in-out infinite alternate}
+.game-tiles .tile:nth-child(2n){animation-delay:-1.6s}
+.game-tiles .tile:nth-child(3n){animation-delay:-3s}
+@keyframes tileFloat{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(4deg)}}
+.bot .avatar{animation:avatarPulse 3.4s ease-in-out infinite}
+@keyframes avatarPulse{0%,100%{box-shadow:0 0 0 0 rgba(56,189,248,.45)}50%{box-shadow:0 0 0 10px rgba(56,189,248,0)}}
+.work-visual>svg,.work-visual .wv-big{animation:wvFloat 4.6s ease-in-out infinite alternate}
+@keyframes wvFloat{from{transform:translateY(3px) rotate(-3deg) scale(1)}to{transform:translateY(-7px) rotate(3deg) scale(1.07)}}
+.work-visual::before{animation:ringPulse 7s ease-in-out infinite alternate}
+@keyframes ringPulse{from{transform:scale(1) rotate(0)}to{transform:scale(1.16) rotate(24deg)}}
+.work-visual::after{animation:orbDrift 9s ease-in-out infinite alternate}
+.step .step-num{animation:stepBob 4.8s ease-in-out infinite alternate}
+.step:nth-child(2) .step-num{animation-delay:-1.2s}.step:nth-child(3) .step-num{animation-delay:-2.4s}.step:nth-child(4) .step-num{animation-delay:-3.6s}
+@keyframes stepBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-6px) rotate(4deg)}}
+footer{position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;top:-240px;left:50%;width:820px;height:480px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(99,102,241,.42),transparent);pointer-events:none;animation:footerGlow 9s ease-in-out infinite alternate}
+@keyframes footerGlow{from{opacity:.75;transform:translateX(-50%) scale(.96)}to{opacity:1;transform:translateX(-50%) scale(1.06)}}
 footer .wrap{position:relative;z-index:1}
-.foot-big{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(2.5rem,8.4vw,6.4rem);line-height:.98;letter-spacing:-.02em;text-align:center;margin-bottom:52px;background:linear-gradient(92deg,rgba(34,211,238,.85),rgba(139,92,246,.9) 38%,rgba(236,72,153,.88) 68%,rgba(245,158,11,.85));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradShift 8s ease-in-out infinite alternate;filter:drop-shadow(0 14px 36px rgba(139,92,246,.35))}
-.foot-grid{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:44px;padding-bottom:42px;border-bottom:1px solid var(--line)}
-.foot-grid p{color:var(--muted);margin-top:16px;max-width:380px}
-.foot-grid h3{font-size:.82rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted2);margin-bottom:16px}
-.foot-grid nav{display:grid;gap:2px;align-content:start}
-.foot-grid nav a,.foot-contact a,.foot-contact span{display:flex;align-items:center;min-height:48px;padding:8px 6px;color:var(--muted);font-weight:600;border-radius:10px}
-.foot-grid nav a:hover,.foot-contact a:hover{color:#fff;background:rgba(255,255,255,.07)}
-.foot-contact{display:grid;align-content:start}
-.foot{padding-top:28px}
-.to-top{display:inline-flex;align-items:center;gap:9px;min-height:54px;padding:13px 24px;border-radius:999px;font-weight:700;color:#fff;background:linear-gradient(92deg,#7c3aed,#ec4899,#f97316);background-size:220% auto;animation:gradShift 6s ease-in-out infinite alternate;box-shadow:0 14px 32px rgba(236,72,153,.36)}
-.to-top svg{width:17px;height:17px}
+.foot-big{background:linear-gradient(92deg,rgba(147,197,253,.30),rgba(196,181,253,.42),rgba(249,168,212,.30),rgba(147,197,253,.30));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradShift 9s ease-in-out infinite alternate}
+/* pause hero motion when off-screen (JS toggles) */
+.anim-paused .stage *,.anim-paused::before,.anim-paused::after{animation-play-state:paused!important}
 @media(max-width:880px){
- section{padding:80px 0}.hero{padding:128px 0 72px}.scene{height:430px}
- .wire-wrap{width:216px;height:216px;margin:-108px}
- .wf1{transform:translateZ(108px)}.wf2{transform:rotateY(90deg) translateZ(108px)}.wf3{transform:rotateY(180deg) translateZ(108px)}
- .wf4{transform:rotateY(-90deg) translateZ(108px)}.wf5{transform:rotateX(90deg) translateZ(108px)}.wf6{transform:rotateX(-90deg) translateZ(108px)}
- .ring3{width:386px;height:386px;margin:-193px}.core{width:62px;height:62px;margin:-31px}
- .gridfloor{width:460px;bottom:-34px}.pedestal{width:260px;margin-left:-130px;bottom:34px}
- .foot-grid{grid-template-columns:1fr 1fr;gap:34px}
+ .cube-wrap{left:40%;top:-10px;width:48px;height:48px}
+ .face{transform-origin:center}
+ .f-front{transform:translateZ(24px)}.f-back{transform:rotateY(180deg) translateZ(24px)}
+ .f-right{transform:rotateY(90deg) translateZ(24px)}.f-left{transform:rotateY(-90deg) translateZ(24px)}
+ .f-top{transform:rotateX(90deg) translateZ(24px)}.f-bottom{transform:rotateX(-90deg) translateZ(24px)}
+ .orbit{width:230px;height:230px;right:-52px;bottom:56px}
+ .orb-pink{width:34px;height:34px;left:-6px;top:96px}
+ .pyramid{width:32px;height:29px;top:132px}
+ .torus{width:29px;height:29px;border-width:8px}
+ .s5,.s6{display:none}
 }
-@media(max-width:560px){
- .hero h1{font-size:2.55rem}.scene{height:392px}
- .wire-wrap{width:188px;height:188px;margin:-94px}
- .wf1{transform:translateZ(94px)}.wf2{transform:rotateY(90deg) translateZ(94px)}.wf3{transform:rotateY(180deg) translateZ(94px)}
- .wf4{transform:rotateY(-90deg) translateZ(94px)}.wf5{transform:rotateX(90deg) translateZ(94px)}.wf6{transform:rotateX(-90deg) translateZ(94px)}
- .ring3{width:338px;height:338px;margin:-169px}
- .beam{display:none}.foot-grid{grid-template-columns:1fr;gap:30px}
- .foot-big{margin-bottom:38px}.stat b{font-size:2.25rem}
- .hero-note span{padding:8px 12px;font-size:.88rem}
- .eyebrow{font-size:.66rem;letter-spacing:.17em;padding:8px 13px;line-height:1.5}
-}
-@media(prefers-reduced-motion:reduce){
- .wire{transform:rotateX(-24deg) rotateY(32deg)}
- .divider::after{display:none}
-}
-
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important}}
 </style>
 </head>
-<body>
-<div id="progress" aria-hidden="true"></div>
-<header>
+<body id="top">
+<header id="siteHeader">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Unique Bengal — home">
-      <span class="logo" aria-hidden="true">UB</span>
+      <span class="logo">UB</span>
       <span class="brand-name">Unique Bengal<small>Digital · Apps · Games</small></span>
     </a>
     <nav aria-label="Main">
@@ -583,243 +633,340 @@ footer .wrap{position:relative;z-index:1}
     <a class="btn btn-main" href="https://wa.me/917699180847?text=Hello%20Unique%20Bengal%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Start a Project</a>
   </div>
 </header>
-
-<main id="top">
-  <section class="hero">
-    <canvas id="stars" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <p class="eyebrow">Unique Bengal · Diamond Harbour</p>
-          <h1>We build <span class="grad">websites, apps &amp; games</span> that grow your business.</h1>
-          <p class="lede">Unique Bengal is an IT company crafting premium websites, Android applications, custom software and AI-powered tools for businesses in India and beyond — designed beautifully, built properly, delivered with care.</p>
-          <div class="hero-cta">
-            <a class="btn btn-main" href="#contact">Get a Free Consultation
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-ghost" href="#services">Explore Services</a>
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Unique Bengal · Diamond Harbour</span>
+        <h1>We build <span class="grad">websites, apps &amp; games</span> that grow your business.</h1>
+        <p class="lede">Unique Bengal is an IT company crafting premium websites, Android applications, custom software and AI-powered tools for businesses in India and beyond — designed beautifully, built properly, delivered with care.</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="#contact">Get a Free Consultation
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-light" href="#services">Explore Services</a>
+        </div>
+        <div class="hero-note">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>41 games built</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>4 bots live</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Direct support</span>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="scene3d">
+          <div class="orbit"></div>
+          <div class="cube-wrap"><div class="cube"><span class="face f-front">UB</span><span class="face f-back"></span><span class="face f-right"></span><span class="face f-left"></span><span class="face f-top"></span><span class="face f-bottom"></span></div></div>
+          <span class="orb orb-pink"></span><span class="orb orb-teal"></span>
+          <span class="torus"></span><span class="pyramid"></span>
+          <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span><span class="spark s6"></span>
+        </div>
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>
+            <span class="url">uniquebengal.com</span>
           </div>
-          <div class="hero-note">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>41 games built</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>4 bots live</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Direct support</span>
-          </div>
-        </div>
-
-        <div class="scene" aria-hidden="true">
-          <div class="glow"></div>
-          <div class="beam beam1"></div><div class="beam beam2"></div>
-          <div class="gridfloor"></div><div class="pedestal"></div>
-          <div class="ring ring3"><i class="odot"></i></div>
-          <div class="ring ring1"><i class="odot"></i></div><div class="ring ring2"><i class="odot"></i></div>
-          <div class="wire-wrap"><div class="wire">
-            <div class="wface wf1"></div><div class="wface wf2"></div><div class="wface wf3"></div>
-            <div class="wface wf4"></div><div class="wface wf5"></div><div class="wface wf6"></div>
-          </div></div>
-          <div class="core"></div>
-          <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-          <div class="orb o4"></div><div class="orb o5"></div>
-          <span class="spark sp1"></span><span class="spark sp2"></span><span class="spark sp3"></span><span class="spark sp4"></span>
-          <div class="cube-wrap"><div class="cube">
-            <div class="face f1"><div><span class="big">UB</span><small>Unique Bengal</small></div></div>
-            <div class="face f2"><div><span class="big">&lt;/&gt;</span><small>Websites</small></div></div>
-            <div class="face f3"><div><span class="big">41</span><small>Games</small></div></div>
-            <div class="face f4"><div><span class="big">AI</span><small>Chatbots</small></div></div>
-            <div class="face f5"><div><span class="big">App</span><small>Android</small></div></div>
-            <div class="face f6"><div><span class="big">4</span><small>Live Bots</small></div></div>
-          </div></div>
-          <div class="chip3d c-games"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6A3 3 0 0 0 7.6 17l1.7-2h5.4l1.7 2a3 3 0 0 0 4.6-1.8l.9-4.6A4.7 4.7 0 0 0 17.3 5Z"/></svg></span><span><b>41 Games</b><span>Android catalogue</span></span></div>
-          <div class="chip3d c-bots"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.19L6.66 12.68 1.85 11.18c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.35 1.55l-.32 1.47Z" transform="scale(.92) translate(1 1)"/></svg></span><span><b>4 Live Bots</b><span>On Telegram</span></span></div>
-          <div class="chip3d c-ai"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span><b>AI Chatbots</b><span>24×7 replies</span></span></div>
-          <div class="chip3d c-web"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 21h6"/></svg></span><span><b>Websites</b><span>Mobile-first</span></span></div>
-        </div>
-      </div>
-
-      <div class="stats rv">
-        <div class="stat"><b><span data-count="41">41</span></b><span>Games Built</span></div>
-        <div class="stat"><b><span data-count="7">7</span></b><span>Services</span></div>
-        <div class="stat"><b><span data-count="4">4</span></b><span>Bots Live</span></div>
-        <div class="stat"><b><span data-count="45">45</span>+</b><span>Games &amp; Bots</span></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
-
-  <section id="about">
-    <div class="wrap about-grid">
-      <div class="about-copy rv">
-        <p class="eyebrow">About the Company</p>
-        <h2>A Bengal-born tech company with a <span class="grad">global standard</span></h2>
-        <p><strong>Unique Bengal</strong> is the IT business of <strong>Sujan Purkait</strong>, based in Diamond Harbour, West Bengal, India. We help shops, startups and growing companies go digital with websites, mobile apps and software that are fast, secure and easy to use.</p>
-        <p>From a single business website to a full e-commerce store, from an Android game to an AI chatbot that answers your customers day and night — every project is handled personally, with honest communication from the first call to final delivery.</p>
-        <ul class="ticks">
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Premium, mobile-first design on every project</li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Direct communication — you always talk to the builder</li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Support after launch, not just delivery</li>
-        </ul>
-        <a class="btn btn-main" href="#contact">Talk to Us About Your Project</a>
-      </div>
-      <div class="glance rv">
-        <h3>Unique Bengal at a glance</h3>
-        <p>One team for your complete digital presence — design, development, marketing and ongoing support under one roof.</p>
-        <div class="fact-grid">
-          <div class="fact"><b><span data-count="41">41</span></b><span>Android games developed &amp; published</span></div>
-          <div class="fact"><b><span data-count="4">4</span></b><span>Live Telegram bots serving users daily</span></div>
-          <div class="fact"><b><span data-count="7">7</span></b><span>Professional services for businesses</span></div>
-          <div class="fact"><b><span data-count="45">45</span>+</b><span>Games &amp; bots created in-house</span></div>
-        </div>
-        <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Diamond Harbour, West Bengal, India</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="services" class="band">
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">Our Services</p>
-        <h2>Everything your business needs to <span class="grad">win online</span></h2>
-        <p>Seven professional services, one point of contact. Tell us your goal — we will suggest the right solution and a clear plan.</p>
-      </div>
-      <div class="svc-grid" id="svcGrid"></div>
-    </div>
-  </section>
-
-  <section id="products">
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">Our Products</p>
-        <h2>Built by Unique Bengal, <span class="grad">used by people daily</span></h2>
-        <p>Beyond client work, we create our own games and tools — proof of the quality we bring to every project.</p>
-      </div>
-      <div class="games-panel rv">
-        <div class="games-num"><b class="grad"><span data-count="41">41</span></b><span>Android Games</span></div>
-        <div>
-          <h3>Android Games &amp; Counting</h3>
-          <p>We have designed and developed 41 Android games — brain-training puzzles, board classics, kids' learning games and casual favourites for children and adults alike. Each one is built to be simple to play, hard to put down.</p>
-          <div class="chips"><span>Puzzle Games</span><span>Brain Training</span><span>Board Games</span><span>Kids Learning</span><span>Casual &amp; Arcade</span></div>
-        </div>
-      </div>
-      <div class="bot-grid" id="botGrid"></div>
-    </div>
-  </section>
-
-  <section id="work" class="band">
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">Work &amp; Capabilities</p>
-        <h2>Products we shipped, <span class="grad">services we deliver</span></h2>
-        <p>Our games and Telegram bots are live products you can try today. The web and software cards show the services we build for clients.</p>
-      </div>
-      <div class="work-grid" id="workGrid"></div>
-    </div>
-  </section>
-
-  <section id="why">
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">How We Work</p>
-        <h2>A clear process, <span class="grad">no surprises</span></h2>
-        <p>You always know what is happening, what comes next, and when your project will be ready.</p>
-      </div>
-      <div class="steps" id="stepGrid"></div>
-      <div class="why-grid" id="whyGrid"></div>
-    </div>
-  </section>
-
-  <section id="trust" class="band">
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">Why Businesses Choose Us</p>
-        <h2>Proof of work, <span class="grad">not just promises</span></h2>
-        <p>We build and run our own products every day — so the quality, speed and care behind your project is already proven.</p>
-      </div>
-      <div class="trust-grid">
-        <div class="trust-main rv">
-          <span class="quote-mark grad" aria-hidden="true">&ldquo;</span>
-          <blockquote>41 games published, 4 live bots serving users daily, and every client project handled personally from first call to final delivery.</blockquote>
-          <p>That is the Unique Bengal way: real products, honest communication, premium design — and support that continues long after launch day. When you work with us, you always know who is building your project and exactly where it stands.</p>
-        </div>
-        <div class="trust-cards" id="trustCards"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <div class="head rv">
-        <p class="eyebrow">Common Questions</p>
-        <h2>Questions? <span class="grad">Answered.</span></h2>
-        <p>Everything most clients ask before starting. Anything else — just call or message us.</p>
-      </div>
-      <div class="faq-list" id="faqList"></div>
-    </div>
-  </section>
-
-  <section id="contact" class="band">
-    <div class="wrap">
-      <div class="contact-panel rv">
-        <div class="contact-grid">
-          <div class="contact-copy">
-            <p class="eyebrow">Contact Us</p>
-            <h2>Let's build something <span class="grad">great together</span></h2>
-            <p>Tell us about your project — a website, an app, a store or an idea. Call, message on WhatsApp, or send the enquiry form and we will reply with the next steps.</p>
-            <div class="contact-btns">
-              <a class="cbtn a-cyan" href="tel:+917699180847">
-                <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
-                <span><small>Call Us</small><b>+91 76991 80847</b></span>
-                <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <a class="cbtn a-green" href="https://wa.me/917699180847?text=Hello%20Unique%20Bengal%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">
-                <span class="ci"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg></span>
-                <span><small>WhatsApp</small><b>+91 76991 80847</b></span>
-                <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <a class="cbtn a-vio" href="mailto:sujanpurkait20@gmail.com?subject=Project%20Enquiry%20—%20Unique%20Bengal">
-                <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-                <span><small>Email</small><b>sujanpurkait20@gmail.com</b></span>
-                <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-            <div class="socials">
-              <a href="https://sujanpurkait.github.io/" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Portfolio Website</a>
-              <a href="https://github.com/SujanPurkait" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z" transform="scale(.96) translate(.5 .5)"/></svg>GitHub</a>
+          <div class="dash">
+            <div class="dash-side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+            <div class="dash-main">
+              <div class="hello">Business Dashboard</div>
+              <div class="sub">Your digital presence, at a glance</div>
+              <div class="kpis">
+                <div class="kpi"><b>41</b><span>Games</span></div>
+                <div class="kpi"><b>4</b><span>Live Bots</span></div>
+                <div class="kpi"><b>7</b><span>Services</span></div>
+              </div>
+              <div class="chart">
+                <div class="clabel">Growth Overview</div>
+                <div class="bars">
+                  <i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:64%"></i><i style="height:58%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:92%"></i><i style="height:100%"></i>
+                </div>
+              </div>
             </div>
           </div>
-          <form id="enquiry">
-            <h3>Send an Enquiry</h3>
-            <p>Fill this in and it opens WhatsApp with your message ready to send.</p>
-            <label>Your Name<input type="text" id="fName" placeholder="e.g. Rahul Sharma" autocomplete="name" required /></label>
-            <label>Service You Need
-              <select id="fService">
-                <option>Website Development</option><option>Android App Development</option>
-                <option>Custom Software</option><option>E-Commerce Website</option>
-                <option>Digital Marketing / SEO</option><option>Logo Design</option>
-                <option>AI Chatbot</option><option>Something Else</option>
-              </select></label>
-            <label>Tell Us About Your Project<textarea id="fMsg" placeholder="What do you want to build? Any timeline in mind?"></textarea></label>
-            <button class="btn btn-main" type="submit">Send via WhatsApp</button>
-          </form>
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="ptitle">Our Games</div>
+            <div class="psub">41 Android titles &amp; counting</div>
+            <div class="tiles">
+              <span class="tile t1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg></span>
+              <span class="tile t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3 3.5 3.5 0 0 0-2 6.2A3.5 3.5 0 0 0 7 19a3 3 0 0 0 5 2V5a3 3 0 0 0-3-2Z"/><path d="M15 3a3 3 0 0 1 3 3 3.5 3.5 0 0 1 2 6.2A3.5 3.5 0 0 1 17 19a3 3 0 0 1-5 2"/></svg></span>
+              <span class="tile t3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></span>
+              <span class="tile t4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.9L19.5 9l-3.9 3.6 1 5.3L12 15.4l-4.6 2.5 1-5.3L4.5 9l5.3-1.1L12 3Z"/></svg></span>
+              <span class="tile t5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>
+              <span class="tile t6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span>
+            </div>
+            <div class="pbar"><i></i>AI Chatbots · 24×7 replies</div>
+          </div>
+        </div>
+        <div class="float-card fc-games">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg></span>
+          <span><b>41 Games</b><span>Android catalogue</span></span>
+        </div>
+        <div class="float-card fc-bots">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.19L6.66 12.68 1.85 11.18c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.35 1.55l-.32 1.47Z" transform="scale(.92) translate(1 1)"/></svg></span>
+          <span><b>4 Live Bots</b><span>On Telegram</span></span>
         </div>
       </div>
     </div>
-  </section>
+    <div class="stats">
+      <div class="stat"><b data-count="41">41</b><span>Games Built</span></div>
+      <div class="stat"><b data-count="7">7</b><span>Services</span></div>
+      <div class="stat"><b data-count="4">4</b><span>Bots Live</span></div>
+      <div class="stat"><b><span data-count="45">45</span>+</b><span>Games &amp; Bots</span></div>
+    </div>
+  </div>
+</section>
+<div class="hero-pad" aria-hidden="true"></div>
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="eyebrow">About the Company</span>
+      <h2>A Bengal-born tech company with a global standard</h2>
+      <p><strong>Unique Bengal</strong> is the IT business of <strong>Sujan Purkait</strong>, based in Diamond Harbour, West Bengal, India. We help shops, startups and growing companies go digital with websites, mobile apps and software that are fast, secure and easy to use.</p>
+      <p>From a single business website to a full e-commerce store, from an Android game to an AI chatbot that answers your customers day and night — every project is handled personally, with honest communication from the first call to final delivery.</p>
+      <ul class="ticks">
+        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>Premium, mobile-first design on every project</li>
+        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>Direct communication — you always talk to the builder</li>
+        <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>Support after launch, not just delivery</li>
+      </ul>
+      <a class="btn btn-main" href="#contact">Talk to Us About Your Project
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="glance">
+      <h3>Unique Bengal at a glance</h3>
+      <p>One team for your complete digital presence — design, development, marketing and ongoing support under one roof.</p>
+      <div class="fact-grid">
+        <div class="fact"><b data-count="41">41</b><span>Android games developed &amp; published</span></div>
+        <div class="fact"><b data-count="4">4</b><span>Live Telegram bots serving users daily</span></div>
+        <div class="fact"><b data-count="7">7</b><span>Professional services for businesses</span></div>
+        <div class="fact"><b><span data-count="45">45</span>+</b><span>Games &amp; bots created in-house</span></div>
+      </div>
+      <div class="loc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+        Diamond Harbour, West Bengal, India
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="soft">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Our Services</span>
+      <h2>Everything your business needs to win online</h2>
+      <p>Seven professional services, one point of contact. Tell us your goal — we will suggest the right solution and a clear plan.</p>
+    </div>
+    <div class="svc-grid">
+<article class="card svc a-blue"><span class="num">— 01</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M9 21h6"/></svg></div><h3>Website Development</h3><p>Fast, beautiful, mobile-friendly business websites that turn visitors into customers — with contact forms, WhatsApp chat and maps built in.</p><div class="tags"><span>Business Sites</span><span>Landing Pages</span><span>Redesign</span></div><a class="go" href="https://wa.me/917699180847?text=Hello%20Unique%20Bengal%2C%20I%20need%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="card svc a-violet"><span class="num">— 02</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Android App Development</h3><p>Custom Android applications for your business, shop or idea — smooth performance, clean design and ready for the app stores.</p><div class="tags"><span>Business Apps</span><span>Utility Apps</span><span>Store Publishing</span></div><a class="go" href="https://wa.me/917699180847?text=Hello%20Unique%20Bengal%2C%20I%20need%20an%20Android%20app." target="_blank" rel="noopener">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="card svc a-teal"><span class="num">— 03</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div><h3>Custom Software</h3><p>Tailor-made software for billing, inventory, records and daily operations — built around exactly how your business works.</p><div class="tags"><span>Billing</span><span>Inventory</span><span>Dashboards</span></div><a class="go" href="https://wa.me/917699180847?text=Hello%20Unique%20Bengal%2C%20I%20need%20custom%20software%20for%20my%20business." target="_blank" rel="noopener">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="card svc a-amber"><span class="num">— 04</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></div><h3>E-Commerce Websites</h3><p>Complete online stores with product catalogues, cart, checkout and an easy admin panel — sell to customers anywhere, anytime.</p><div class="tags"><span>Online Store</span><span>Admin Panel</span><span>Payments</span></div><a class="go" href="https://wa.me/917699180847?text=Hello%20Unique%20Bengal%2C%20I%20want%20an%20e-commerce%20website." target="_blank" rel="noopener">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="card svc a-green"><span class="num">— 05</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Digital Marketing &amp; SEO</h3><p>Get found on Google and social media. SEO, Google Business profile setup and promotion that brings real enquiries to your phone.</p><div class="tags"><span>SEO</span><span>Google Business</span><span>Social Media</span></div><a class="go" href="https://wa.me/917699180847?text=Hello%20Unique%20Bengal%2C%20I%20need%20digital%20marketing%20/%20SEO%20help." target="_blank" rel="noopener">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="card svc a-rose"><span class="num">— 06</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.9L19.5 9l-3.9 3.6 1 5.3L12 15.4l-4.6 2.5 1-5.3L4.5 9l5.3-1.1L12 3Z"/></svg></div><h3>Logo Design</h3><p>A memorable logo and brand identity that makes your business look professional everywhere — shop board, website, packaging and social media.</p><div class="tags"><span>Logo</span><span>Brand Identity</span><span>Social Kit</span></div><a class="go" href="https://wa.me/917699180847?text=Hello%20Unique%20Bengal%2C%20I%20need%20a%20logo%20design." target="_blank" rel="noopener">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="card svc a-indigo"><span class="num">— 07</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><h3>AI Chatbots</h3><p>Smart chatbots for your website and messaging apps that answer customer questions instantly, collect enquiries and never miss a lead.</p><div class="tags"><span>Website Chat</span><span>Lead Capture</span><span>24×7 Replies</span></div><a class="go" href="https://wa.me/917699180847?text=Hello%20Unique%20Bengal%2C%20I%20want%20an%20AI%20chatbot%20for%20my%20business." target="_blank" rel="noopener">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="card svc svc-cta"><span class="num">— ◆</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h3>Not sure what you need?</h3><p>Describe your business and your goal. We will recommend the right starting point — honestly, with no obligation.</p><a class="go" href="#contact">Ask for Advice <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="dark">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Our Products</span>
+      <h2>Built by Unique Bengal, used by people daily</h2>
+      <p>Beyond client work, we create our own games and tools — proof of the quality we bring to every project.</p>
+    </div>
+    <div class="games-panel">
+      <div class="games-num"><b data-count="41">41</b><span>Android Games</span></div>
+      <div>
+        <h3>Android Games &amp; Counting</h3>
+        <p>We have designed and developed 41 Android games — brain-training puzzles, board classics, kids' learning games and casual favourites for children and adults alike. Each one is built to be simple to play, hard to put down.</p>
+        <div class="chips"><span>Puzzle Games</span><span>Brain Training</span><span>Board Games</span><span>Kids Learning</span><span>Casual &amp; Arcade</span></div>
+      </div>
+      <div class="game-tiles" aria-hidden="true"><span class="tile t1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg></span><span class="tile t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3 3.5 3.5 0 0 0-2 6.2A3.5 3.5 0 0 0 7 19a3 3 0 0 0 5 2V5a3 3 0 0 0-3-2Z"/><path d="M15 3a3 3 0 0 1 3 3 3.5 3.5 0 0 1 2 6.2A3.5 3.5 0 0 1 17 19a3 3 0 0 1-5 2"/></svg></span><span class="tile t3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></span><span class="tile t4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.9L19.5 9l-3.9 3.6 1 5.3L12 15.4l-4.6 2.5 1-5.3L4.5 9l5.3-1.1L12 3Z"/></svg></span><span class="tile t5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="tile t6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span></div>
+    </div>
+    <div class="bot-grid">
+<article class="card bot"><div class="avatar" style="--accbg:linear-gradient(140deg,#db2777,#f97316)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.19L6.66 12.68 1.85 11.18c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.35 1.55l-.32 1.47Z" transform="scale(.92) translate(1 1)"/></svg></div><h3>AI Photo Improver</h3><p class="handle">@aiphoto_improver_bot</p><p>Send a photo and get it enhanced automatically — with creative filters and handy photo tools, right inside Telegram.</p><a class="go" href="https://t.me/aiphoto_improver_bot" target="_blank" rel="noopener">Open in Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></article>
+<article class="card bot"><div class="avatar" style="--accbg:linear-gradient(140deg,#0284c7,#2563eb)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.19L6.66 12.68 1.85 11.18c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.35 1.55l-.32 1.47Z" transform="scale(.92) translate(1 1)"/></svg></div><h3>PDF Tools Pro</h3><p class="handle">@easy_pdf_tools_bot</p><p>Everyday PDF work made simple — handle your documents quickly from your phone, without installing heavy software.</p><a class="go" href="https://t.me/easy_pdf_tools_bot" target="_blank" rel="noopener">Open in Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></article>
+<article class="card bot"><div class="avatar" style="--accbg:linear-gradient(140deg,#d97706,#f59e0b)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.19L6.66 12.68 1.85 11.18c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.35 1.55l-.32 1.47Z" transform="scale(.92) translate(1 1)"/></svg></div><h3>Sticker Maker Pro</h3><p class="handle">@sticker_maker_pro_bot</p><p>Turn your photos into fun Telegram stickers in seconds — send a picture, get a sticker pack ready to share.</p><a class="go" href="https://t.me/sticker_maker_pro_bot" target="_blank" rel="noopener">Open in Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></article>
+<article class="card bot"><div class="avatar" style="--accbg:linear-gradient(140deg,#059669,#14b8a6)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.19L6.66 12.68 1.85 11.18c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.35 1.55l-.32 1.47Z" transform="scale(.92) translate(1 1)"/></svg></div><h3>Resume Maker Pro</h3><p class="handle">@easy_resume_maker_bot</p><p>Create a clean, professional resume step by step in chat — answer simple questions and download your CV.</p><a class="go" href="https://t.me/easy_resume_maker_bot" target="_blank" rel="noopener">Open in Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></article>
+</div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Work &amp; Capabilities</span>
+      <h2>Products we shipped, services we deliver</h2>
+      <p>Our games and Telegram bots are live products you can try today. The web and software cards show the services we build for clients.</p>
+    </div>
+    <div class="work-grid">
+<article class="card work-card v-rose"><div class="work-visual"><span class="work-cat">Android Games</span><span class="wv-big">41</span></div><div class="work-body"><h3>41 Android Games &amp; Counting</h3><p>Our own catalogue of Android games — puzzles, board classics and kids' learning titles, designed, built and published in-house.</p><a class="work-link" href="#products">See Our Games <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></article>
+<article class="card work-card v-violet"><div class="work-visual"><span class="work-cat">Brain Training</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3 3.5 3.5 0 0 0-2 6.2A3.5 3.5 0 0 0 7 19a3 3 0 0 0 5 2V5a3 3 0 0 0-3-2Z"/><path d="M15 3a3 3 0 0 1 3 3 3.5 3.5 0 0 1 2 6.2A3.5 3.5 0 0 1 17 19a3 3 0 0 1-5 2"/></svg></div><div class="work-body"><h3>Brain-Training Puzzles</h3><p>Games that make the brain work — logic, memory and problem-solving challenges that children and adults can both enjoy.</p><a class="work-link" href="#products">Explore Games <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></article>
+<article class="card work-card v-deep"><div class="work-visual"><span class="work-cat">Telegram Bot</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.19L6.66 12.68 1.85 11.18c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.35 1.55l-.32 1.47Z" transform="scale(.92) translate(1 1)"/></svg></div><div class="work-body"><h3>AI Photo Improver</h3><p>Send a photo, get it enhanced automatically — creative filters and handy photo tools, right inside Telegram.</p><a class="work-link" href="https://t.me/aiphoto_improver_bot" target="_blank" rel="noopener">Open in Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></article>
+<article class="card work-card v-sky"><div class="work-visual"><span class="work-cat">Telegram Bot</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><div class="work-body"><h3>PDF Tools Pro</h3><p>Everyday PDF work made simple from your phone — quick document handling without heavy software.</p><a class="work-link" href="https://t.me/easy_pdf_tools_bot" target="_blank" rel="noopener">Open in Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></article>
+<article class="card work-card v-teal"><div class="work-visual"><span class="work-cat">Telegram Bot</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 20c1.2-2.4 3-3.6 5-3.6s3.8 1.2 5 3.6"/></svg></div><div class="work-body"><h3>Resume Maker Pro</h3><p>Build a clean, professional resume step by step in chat — answer simple questions and download your CV.</p><a class="work-link" href="https://t.me/easy_resume_maker_bot" target="_blank" rel="noopener">Open in Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></article>
+<article class="card work-card v-blue"><div class="work-visual"><span class="work-cat">Service · Websites</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div><div class="work-body"><h3>Business Websites</h3><p>Premium, mobile-first websites with contact forms, WhatsApp chat and maps — built to turn visitors into customers.</p><a class="work-link" href="#services">View Service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></article>
+<article class="card work-card v-amber"><div class="work-visual"><span class="work-cat">Service · E-Commerce</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h8.9a1.5 1.5 0 0 0 1.5-1.2L21.5 7H6"/></svg></div><div class="work-body"><h3>E-Commerce Stores</h3><p>Complete online stores with product catalogues, cart, checkout and an easy admin panel you control yourself.</p><a class="work-link" href="#services">View Service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></article>
+<article class="card work-card v-indigo"><div class="work-visual"><span class="work-cat">Service · AI &amp; Software</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><div class="work-body"><h3>AI Chatbots &amp; Software</h3><p>Smart chatbots and custom software — billing, records and instant customer replies that never miss a lead.</p><a class="work-link" href="#services">View Service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></article>
+</div>
+  </div>
+</section>
+
+<!-- PROCESS + WHY -->
+<section id="why" class="soft">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">How We Work</span>
+      <h2>A clear process, no surprises</h2>
+      <p>You always know what is happening, what comes next, and when your project will be ready.</p>
+    </div>
+    <div class="steps">
+<div class="step a-blue"><span class="step-num">01</span><h3>Discover</h3><p>We listen first — your business, your customers and what success looks like for you.</p></div>
+<div class="step a-violet"><span class="step-num">02</span><h3>Design</h3><p>You see the design direction early and give feedback before we build the full product.</p></div>
+<div class="step a-teal"><span class="step-num">03</span><h3>Build</h3><p>We develop, test on real devices and refine until everything works smoothly.</p></div>
+<div class="step a-amber"><span class="step-num">04</span><h3>Launch &amp; Support</h3><p>We go live together, then stay available for updates, fixes and future growth.</p></div>
+</div>
+    <div class="head" style="margin-top:84px">
+      <span class="eyebrow">Why Businesses Choose Us</span>
+      <h2>Proof of work, not just promises</h2>
+      <p>We build and run our own products every day — so the quality, speed and care behind your project is already proven.</p>
+    </div>
+    <div class="why-grid">
+<div class="card why a-green"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/></svg></div><h3>Quality You Can See</h3><p>41 published games and live products — our own work is our portfolio and our promise.</p></div>
+<div class="card why a-sky"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg></div><h3>Talk Directly</h3><p>No call centres, no middlemen. You speak with the person building your project.</p></div>
+<div class="card why a-amber"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><h3>On-Time Delivery</h3><p>A clear timeline agreed before we start — and regular updates until launch day.</p></div>
+<div class="card why a-rose"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3.2-8-6.6-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4.4-4 7.8-8 11Z"/></svg></div><h3>Support That Stays</h3><p>Launch is the beginning. We help you maintain, improve and grow what we built.</p></div>
+</div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-main">
+      <span class="quote-mark">&ldquo;</span>
+      <blockquote>41 games published, 4 live bots serving users daily, and every client project handled personally from first call to final delivery.</blockquote>
+      <p>That is the Unique Bengal way: real products, honest communication, premium design — and support that continues long after launch day. When you work with us, you always know who is building your project and exactly where it stands.</p>
+    </div>
+    <div class="trust-cards">
+<div class="trust-card a-amber"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></span><div><h3>Fast, Modern Builds</h3><p>Mobile-first, quick-loading websites and apps built with current technology — no outdated templates.</p></div></div>
+<div class="trust-card a-sky"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><div><h3>Local Roots, Global Reach</h3><p>Based in Diamond Harbour, West Bengal — working with businesses across India and online clients worldwide.</p></div></div>
+<div class="trust-card a-violet"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/></svg></span><div><h3>End-to-End Ownership</h3><p>Design, development, launch and after-support under one roof — one call solves everything.</p></div></div>
+</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="soft">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Common Questions</span>
+      <h2>Questions? Answered.</h2>
+      <p>Everything most clients ask before starting. Anything else — just call or message us.</p>
+    </div>
+    <div class="faq-list">
+<details class="faq-item" open><summary>What services does Unique Bengal offer?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-body"><p>Website development, Android app development, custom software, e-commerce websites, digital marketing &amp; SEO, logo design and AI chatbots. We also create our own Android games and Telegram bots — 41 games and 4 live bots so far.</p></div></details>
+<details class="faq-item"><summary>How do I start a project with you?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-body"><p>Simply call or WhatsApp us at <a href="tel:+917699180847">+91 76991 80847</a>, or send the enquiry form below. Tell us about your business and your goal — we will suggest the right solution and a clear plan, with no obligation.</p></div></details>
+<details class="faq-item"><summary>How much will my project cost?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-body"><p>Every project is different, so we quote individually after understanding exactly what you need — no hidden charges, and the scope is agreed clearly before we begin. Message us for a free consultation and an honest estimate.</p></div></details>
+<details class="faq-item"><summary>How long does a website or app take?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-body"><p>It depends on the size of the project. A business website is usually much quicker than a full e-commerce store or custom app. Before starting, we agree a clear timeline with you and share regular progress updates until launch.</p></div></details>
+<details class="faq-item"><summary>I already have a website. Can you redesign it?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-body"><p>Yes. We can modernise your existing website with a premium, mobile-friendly design, faster loading and better enquiry options like WhatsApp chat and contact forms — while keeping your content and identity intact.</p></div></details>
+<details class="faq-item"><summary>Do you provide support after launch?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-body"><p>Yes — launch is the beginning, not the end. We stay available for updates, fixes and improvements, and you always talk directly with the person who built your project.</p></div></details>
+<details class="faq-item"><summary>Where are you located? Do you work with clients outside West Bengal?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq-body"><p>We are based in Diamond Harbour, West Bengal, India, and work with clients anywhere — calls, WhatsApp and email make distance irrelevant. Our own games and bots are used by people well beyond Bengal.</p></div></details>
+</div>
+  </div>
+</section>
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <span class="eyebrow">Contact Us</span>
+      <h2>Let's build something great together</h2>
+      <p>Tell us about your project — a website, an app, a store or an idea. Call, message on WhatsApp, or send the enquiry form and we will reply with the next steps.</p>
+      <div class="contact-btns">
+        <a class="cbtn a-blue" href="tel:+917699180847">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
+          <span><small>Call Us</small><b>+91 76991 80847</b></span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="cbtn a-green" href="https://wa.me/917699180847?text=Hello%20Unique%20Bengal%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-16.6 4.9L3 21l4.2-1.3A9 9 0 0 1 21 12Z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.3C10.5 16.3 7.7 13.5 7.2 9c-.2-1.5.8-2.7 2.3-3l1 2.5-1.5 1Z"/></svg></span>
+          <span><small>WhatsApp</small><b>+91 76991 80847</b></span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="cbtn a-violet" href="mailto:sujanpurkait20@gmail.com?subject=Project%20Enquiry%20—%20Unique%20Bengal">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+          <span><small>Email</small><b>sujanpurkait20@gmail.com</b></span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="socials">
+        <a href="https://sujanpurkait.github.io/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          Portfolio Website</a>
+        <a href="https://github.com/SujanPurkait" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
+          GitHub</a>
+      </div>
+    </div>
+    <div class="form-card">
+      <form id="enquiry">
+        <h3>Send an Enquiry</h3>
+        <p>Fill this in and it opens WhatsApp with your message ready to send.</p>
+        <label>Your Name
+          <input type="text" id="fName" placeholder="e.g. Rahul Sharma" autocomplete="name" required />
+        </label>
+        <label>Service You Need
+          <select id="fService">
+            <option>Website Development</option>
+            <option>Android App Development</option>
+            <option>Custom Software</option>
+            <option>E-Commerce Website</option>
+            <option>Digital Marketing / SEO</option>
+            <option>Logo Design</option>
+            <option>AI Chatbot</option>
+            <option>Something Else</option>
+          </select>
+        </label>
+        <label>Tell Us About Your Project
+          <textarea id="fMsg" placeholder="What do you want to build? Any timeline in mind?"></textarea>
+        </label>
+        <button class="btn btn-main" type="submit">Send via WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p class="foot-big" aria-hidden="true">UNIQUE BENGAL</p>
+    <div class="foot-big" aria-hidden="true">UNIQUE BENGAL</div>
     <div class="foot-grid">
       <div>
         <a class="brand" href="#top" aria-label="Unique Bengal — back to top">
-          <span class="logo" aria-hidden="true">UB</span>
-          <span class="brand-name">Unique Bengal<small>Digital · Apps · Games</small></span></a>
+          <span class="logo">UB</span>
+          <span class="brand-name">Unique Bengal<small>Digital · Apps · Games</small></span>
+        </a>
         <p>Websites, Android apps, games and AI solutions — designed beautifully, built properly, and supported personally from Diamond Harbour, West Bengal.</p>
       </div>
       <div>
         <h3>Explore</h3>
-        <nav aria-label="Footer"><a href="#about">About</a><a href="#services">Services</a><a href="#products">Products</a><a href="#work">Work</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+        <nav aria-label="Footer">
+          <a href="#about">About</a><a href="#services">Services</a><a href="#products">Products</a>
+          <a href="#work">Work</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+        </nav>
       </div>
       <div>
         <h3>Get in Touch</h3>
@@ -833,159 +980,53 @@ footer .wrap{position:relative;z-index:1}
     </div>
     <div class="foot">
       <p>© <span id="year">2026</span> Unique Bengal · uniquebengal.com · Diamond Harbour, West Bengal, India</p>
-      <a class="to-top" href="#top">Back to Top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+      <a class="to-top" href="#top">Back to Top
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
     </div>
   </div>
 </footer>
 
-<nav class="mobile-bar" aria-label="Quick contact">
-  <a class="mb-call" href="tel:+917699180847"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
-  <a class="mb-wa" href="https://wa.me/917699180847?text=Hello%20Unique%20Bengal%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>WhatsApp</a>
-  <a class="mb-enq" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>Enquiry</a>
-</nav>
+<div class="mobile-bar">
+  <a class="mb-call" href="tel:+917699180847">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
+  <a class="mb-wa" href="https://wa.me/917699180847?text=Hello%20Unique%20Bengal%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-16.6 4.9L3 21l4.2-1.3A9 9 0 0 1 21 12Z"/></svg>WhatsApp</a>
+  <a class="mb-enq" href="#contact">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Enquiry</a>
+</div>
 
 <script>
 (function(){
 "use strict";
-document.documentElement.classList.add("js");
 document.getElementById("year").textContent=new Date().getFullYear();
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-var ext='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
-var tg='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.19L6.66 12.68 1.85 11.18c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.35 1.55l-.32 1.47Z" transform="scale(.92) translate(1 1)"/></svg>';
-function wa(t){return "https://wa.me/917699180847?text="+encodeURIComponent(t)}
 
-var services=[
-["a-cyan","01",'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M9 21h6"/>',"Website Development","Fast, beautiful, mobile-friendly business websites that turn visitors into customers — with contact forms, WhatsApp chat and maps built in.",["Business Sites","Landing Pages","Redesign"],"Hello Unique Bengal, I need a website for my business."],
-["a-vio","02",'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/>',"Android App Development","Custom Android applications for your business, shop or idea — smooth performance, clean design and ready for the app stores.",["Business Apps","Utility Apps","Store Publishing"],"Hello Unique Bengal, I need an Android app."],
-["a-pink","03",'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',"Custom Software","Tailor-made software for billing, inventory, records and daily operations — built around exactly how your business works.",["Billing","Inventory","Dashboards"],"Hello Unique Bengal, I need custom software for my business."],
-["a-amber","04",'<circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/>',"E-Commerce Websites","Complete online stores with product catalogues, cart, checkout and an easy admin panel — sell to customers anywhere, anytime.",["Online Store","Admin Panel","Payments"],"Hello Unique Bengal, I want an e-commerce website."],
-["a-green","05",'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',"Digital Marketing & SEO","Get found on Google and social media. SEO, Google Business profile setup and promotion that brings real enquiries to your phone.",["SEO","Google Business","Social Media"],"Hello Unique Bengal, I need digital marketing / SEO help."],
-["a-rose","06",'<path d="M12 3l2.2 4.9L19.5 9l-3.9 3.6 1 5.3L12 15.4l-4.6 2.5 1-5.3L4.5 9l5.3-1.1L12 3Z"/>',"Logo Design","A memorable logo and brand identity that makes your business look professional everywhere — shop board, website, packaging and social media.",["Logo","Brand Identity","Social Kit"],"Hello Unique Bengal, I need a logo design."],
-["a-blue","07",'<path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',"AI Chatbots","Smart chatbots for your website and messaging apps that answer customer questions instantly, collect enquiries and never miss a lead.",["Website Chat","Lead Capture","24×7 Replies"],"Hello Unique Bengal, I want an AI chatbot for my business."]
-];
-document.getElementById("svcGrid").innerHTML=services.map(function(s){
- return '<article class="card svc rv '+s[0]+'"><span class="num">— '+s[1]+'</span>'
- +'<div class="icon3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+s[2]+'</svg></div>'
- +'<h3>'+s[3]+'</h3><p>'+s[4]+'</p><div class="tags">'+s[5].map(function(t){return "<span>"+t+"</span>"}).join("")+'</div>'
- +'<a class="go" href="'+wa(s[6])+'" target="_blank" rel="noopener">Enquire '+arrow+'</a></article>';
-}).join("")
-+'<article class="card svc rv a-rainbow"><span class="num">— ◆</span>'
-+'<div class="icon3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>'
-+'<h3>Not sure what you need?</h3><p>Describe your business and your goal. We will recommend the right starting point — honestly, with no obligation.</p>'
-+'<a class="go" href="#contact">Ask for Advice '+arrow+'</a></article>';
-
-var bots=[
-["a-pink","AI Photo Improver","@aiphoto_improver_bot","Send a photo and get it enhanced automatically — with creative filters and handy photo tools, right inside Telegram."],
-["a-cyan","PDF Tools Pro","@easy_pdf_tools_bot","Everyday PDF work made simple — handle your documents quickly from your phone, without installing heavy software."],
-["a-amber","Sticker Maker Pro","@sticker_maker_pro_bot","Turn your photos into fun Telegram stickers in seconds — send a picture, get a sticker pack ready to share."],
-["a-green","Resume Maker Pro","@easy_resume_maker_bot","Create a clean, professional resume step by step in chat — answer simple questions and download your CV."]
-];
-document.getElementById("botGrid").innerHTML=bots.map(function(b){
- return '<article class="card bot rv '+b[0]+'"><div class="avatar">'+tg+'</div><h3>'+b[1]+'</h3><p class="handle">'+b[2]+'</p><p>'+b[3]+'</p>'
- +'<a class="go" href="https://t.me/'+b[2].slice(1)+'" target="_blank" rel="noopener">Open in Telegram '+ext+'</a></article>';
-}).join("");
-
-var work=[
-["a-pink","Android Games",'<span class="wv-big">41</span>',"41 Android Games & Counting","Our own catalogue of Android games — puzzles, board classics and kids' learning titles, designed, built and published in-house.","#products","See Our Games",0],
-["a-vio","Brain Training",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3 3.5 3.5 0 0 0-2 6.2A3.5 3.5 0 0 0 7 19a3 3 0 0 0 5 2V5a3 3 0 0 0-3-2Z"/><path d="M15 3a3 3 0 0 1 3 3 3.5 3.5 0 0 1 2 6.2A3.5 3.5 0 0 1 17 19a3 3 0 0 1-5 2"/></svg>',"Brain-Training Puzzles","Games that make the brain work — logic, memory and problem-solving challenges that children and adults can both enjoy.","#products","Explore Games",0],
-["a-rose","Telegram Bot",tg,"AI Photo Improver","Send a photo, get it enhanced automatically — creative filters and handy photo tools, right inside Telegram.","https://t.me/aiphoto_improver_bot","Open in Telegram",1],
-["a-cyan","Telegram Bot",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',"PDF Tools Pro","Everyday PDF work made simple from your phone — quick document handling without heavy software.","https://t.me/easy_pdf_tools_bot","Open in Telegram",1],
-["a-green","Telegram Bot",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 20c1.2-2.4 3-3.6 5-3.6s3.8 1.2 5 3.6"/></svg>',"Resume Maker Pro","Build a clean, professional resume step by step in chat — answer simple questions and download your CV.","https://t.me/easy_resume_maker_bot","Open in Telegram",1],
-["a-blue","Service · Websites",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',"Business Websites","Premium, mobile-first websites with contact forms, WhatsApp chat and maps — built to turn visitors into customers.","#services","View Service",0],
-["a-amber","Service · E-Commerce",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h8.9a1.5 1.5 0 0 0 1.5-1.2L21.5 7H6"/></svg>',"E-Commerce Stores","Complete online stores with product catalogues, cart, checkout and an easy admin panel you control yourself.","#services","View Service",0],
-["a-vio","Service · AI & Software",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>',"AI Chatbots & Software","Smart chatbots and custom software — billing, records and instant customer replies that never miss a lead.","#services","View Service",0]
-];
-document.getElementById("workGrid").innerHTML=work.map(function(w){
- return '<article class="card work-card rv '+w[0]+'"><div class="work-visual"><span class="work-cat">'+w[1]+'</span>'+w[2]+'</div>'
- +'<div class="work-body"><h3>'+w[3]+'</h3><p>'+w[4]+'</p>'
- +'<a class="work-link" href="'+w[5]+'"'+(w[7]?' target="_blank" rel="noopener"':"")+'>'+w[6]+' '+ext+'</a></div></article>';
-}).join("");
-
-var steps=[["a-cyan","01","Discover","We listen first — your business, your customers and what success looks like for you."],
-["a-vio","02","Design","You see the design direction early and give feedback before we build the full product."],
-["a-pink","03","Build","We develop, test on real devices and refine until everything works smoothly."],
-["a-amber","04","Launch & Support","We go live together, then stay available for updates, fixes and future growth."]];
-document.getElementById("stepGrid").innerHTML=steps.map(function(s){
- return '<div class="step rv '+s[0]+'"><span class="step-num grad">'+s[1]+'</span><h3>'+s[2]+'</h3><p>'+s[3]+'</p></div>';
-}).join("");
-
-var why=[["a-green",'<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/>',"Quality You Can See","41 published games and live products — our own work is our portfolio and our promise."],
-["a-cyan",'<path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/>',"Talk Directly","No call centres, no middlemen. You speak with the person building your project."],
-["a-amber",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',"On-Time Delivery","A clear timeline agreed before we start — and regular updates until launch day."],
-["a-pink",'<path d="M12 21c-4-3.2-8-6.6-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4.4-4 7.8-8 11Z"/>',"Support That Stays","Launch is the beginning. We help you maintain, improve and grow what we built."]];
-document.getElementById("whyGrid").innerHTML=why.map(function(w){
- return '<div class="card why rv '+w[0]+'"><div class="icon3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+w[1]+'</svg></div><h3>'+w[2]+'</h3><p>'+w[3]+'</p></div>';
-}).join("");
-
-var trust=[["a-amber",'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/>',"Fast, Modern Builds","Mobile-first, quick-loading websites and apps built with current technology — no outdated templates."],
-["a-cyan",'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',"Local Roots, Global Reach","Based in Diamond Harbour, West Bengal — working with businesses across India and online clients worldwide."],
-["a-vio",'<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/>',"End-to-End Ownership","Design, development, launch and after-support under one roof — one call solves everything."]];
-document.getElementById("trustCards").innerHTML=trust.map(function(t){
- return '<div class="trust-card rv '+t[0]+'"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+t[1]+'</svg></span><div><h3>'+t[2]+'</h3><p>'+t[3]+'</p></div></div>';
-}).join("");
-
-var faqs=[["a-cyan","What services does Unique Bengal offer?","Website development, Android app development, custom software, e-commerce websites, digital marketing &amp; SEO, logo design and AI chatbots. We also create our own Android games and Telegram bots — 41 games and 4 live bots so far."],
-["a-vio","How do I start a project with you?",'Simply call or WhatsApp us at <a href="tel:+917699180847">+91 76991 80847</a>, or send the enquiry form below. Tell us about your business and your goal — we will suggest the right solution and a clear plan, with no obligation.'],
-["a-pink","How much will my project cost?","Every project is different, so we quote individually after understanding exactly what you need — no hidden charges, and the scope is agreed clearly before we begin. Message us for a free consultation and an honest estimate."],
-["a-amber","How long does a website or app take?","It depends on the size of the project. A business website is usually much quicker than a full e-commerce store or custom app. Before starting, we agree a clear timeline with you and share regular progress updates until launch."],
-["a-green","I already have a website. Can you redesign it?","Yes. We can modernise your existing website with a premium, mobile-friendly design, faster loading and better enquiry options like WhatsApp chat and contact forms — while keeping your content and identity intact."],
-["a-blue","Do you provide support after launch?","Yes — launch is the beginning, not the end. We stay available for updates, fixes and improvements, and you always talk directly with the person who built your project."],
-["a-rose","Where are you located? Do you work with clients outside West Bengal?","We are based in Diamond Harbour, West Bengal, India, and work with clients anywhere — calls, WhatsApp and email make distance irrelevant. Our own games and bots are used by people well beyond Bengal."]];
-document.getElementById("faqList").innerHTML=faqs.map(function(f){
- return '<div class="faq-item rv '+f[0]+'"><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>';
-}).join("");
-
+/* services marquee (decorative) */
 var items=["Website Development","Android Apps","41 Games","AI Chatbots","E-Commerce","Custom Software","Digital Marketing & SEO","Logo Design","Telegram Bots"];
 var seq=items.map(function(t){return "<span>"+t+" <i></i></span>"}).join("");
 document.getElementById("mtrack").innerHTML=seq+seq;
 
-/* reveal + counters */
+/* header shadow on scroll */
+var header=document.getElementById("siteHeader"),tick=false;
+function onScroll(){tick=false;header.classList.toggle("scrolled",window.scrollY>10)}
+window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+
+/* animated counters — final values are already in the HTML */
 function countUp(el){
  var target=parseInt(el.getAttribute("data-count"),10);
  if(reduced||!target){el.textContent=target;return}
  var start=null;
- function tick(ts){if(!start)start=ts;var p=Math.min((ts-start)/1300,1);
+ function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1200,1);
   el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
-  if(p<1)requestAnimationFrame(tick)}
- requestAnimationFrame(tick);
+  if(p<1)requestAnimationFrame(step)}
+ requestAnimationFrame(step);
 }
 if("IntersectionObserver" in window&&!reduced){
  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-  if(e.isIntersecting){e.target.classList.add("in");
-   e.target.querySelectorAll("[data-count]").forEach(countUp);
-   if(e.target.hasAttribute("data-count"))countUp(e.target);
-   io.unobserve(e.target)}
- })},{threshold:.15});
- document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
- /* safety: never leave content hidden */
- setTimeout(function(){document.querySelectorAll(".rv:not(.in)").forEach(function(el){
-   var r=el.getBoundingClientRect();
-   if(r.top<window.innerHeight)el.classList.add("in")})},2500);
-}else{
- document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
-}
-
-/* hero particles — decorative only, never blocks touch */
-var cv=document.getElementById("stars");
-if(cv&&!reduced){
- var ctx=cv.getContext("2d"),W,H,pts=[],cols=["#22d3ee","#a78bfa","#f472b6","#fbbf24","#34d399"];
- function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
-  var n=Math.min(70,Math.floor(W/16));pts=[];
-  for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.1+.7,c:cols[i%cols.length],s:Math.random()*.35+.12,ph:Math.random()*6.28});}
- size();window.addEventListener("resize",size);
- var running=true;
- if("IntersectionObserver" in window)new IntersectionObserver(function(e){running=e[0].isIntersecting}).observe(cv);
- (function draw(t){
-  requestAnimationFrame(draw);
-  if(!running)return;
-  ctx.clearRect(0,0,W,H);
-  pts.forEach(function(p){
-   p.y-=p.s;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}
-   ctx.globalAlpha=.45+.4*Math.sin(t/700+p.ph);
-   ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();});
-  ctx.globalAlpha=1;
- })(0);
+  if(e.isIntersecting){countUp(e.target);io.unobserve(e.target)}
+ })},{threshold:.4});
+ document.querySelectorAll("[data-count]").forEach(function(el){io.observe(el)});
 }
 
 /* enquiry form -> WhatsApp */
@@ -1000,41 +1041,69 @@ if(form)form.addEventListener("submit",function(e){
  if(msg)lines.push(msg);
  window.open("https://wa.me/917699180847?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
 });
-/* animated section dividers (decorative) */
-document.querySelectorAll("main section:not(.hero)").forEach(function(sec){
- var d=document.createElement("div");d.className="divider";d.setAttribute("aria-hidden","true");
- d.innerHTML="<i></i>";sec.parentNode.insertBefore(d,sec);
-});
-/* scroll progress bar */
-var prog=document.getElementById("progress"),progTick=false;
-function updProg(){progTick=false;var h=document.documentElement;
- var max=h.scrollHeight-h.clientHeight;
- prog.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";}
-window.addEventListener("scroll",function(){if(!progTick){progTick=true;requestAnimationFrame(updProg)}},{passive:true});
-updProg();
-/* desktop-only 3D tilt + hero parallax — touch devices stay perfectly stable */
+
+/* ===== 3D animation behaviour ===== */
 var finePointer=window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-if(finePointer&&!reduced){
- document.querySelectorAll(".card,.step,.faq-item,.trust-card").forEach(function(el){
-  el.addEventListener("mousemove",function(e){
-   var r=el.getBoundingClientRect();
-   var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-   el.style.transition="transform .14s ease-out,border-color .3s,box-shadow .3s";
-   el.style.transform="perspective(950px) translateY(-7px) rotateX("+(-y*7).toFixed(2)+"deg) rotateY("+(x*7).toFixed(2)+"deg)";
-  });
-  el.addEventListener("mouseleave",function(){el.style.transform="";el.style.transition="";});
+
+/* hero mouse parallax — desktop only, touch stays perfectly stable */
+var hero=document.querySelector(".hero"),stage=document.querySelector(".stage");
+if(hero&&stage&&finePointer&&!reduced){
+ var pTick=false,px=0,py=0;
+ hero.addEventListener("pointermove",function(e){
+  var r=hero.getBoundingClientRect();
+  px=((e.clientX-r.left)/r.width-.5)*2;
+  py=((e.clientY-r.top)/r.height-.5)*2;
+  if(!pTick){pTick=true;requestAnimationFrame(function(){
+   pTick=false;
+   stage.style.setProperty("--px",px.toFixed(3));
+   stage.style.setProperty("--py",py.toFixed(3));
+  })}
+ },{passive:true});
+ hero.addEventListener("pointerleave",function(){
+  stage.style.setProperty("--px","0");
+  stage.style.setProperty("--py","0");
  });
- var hero=document.querySelector(".hero"),scene=document.querySelector(".scene");
- if(hero&&scene){
-  hero.addEventListener("mousemove",function(e){
-   var r=hero.getBoundingClientRect();
-   var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-   scene.style.transform="translate3d("+(x*16).toFixed(1)+"px,"+(y*12).toFixed(1)+"px,0)";
-  });
-  hero.addEventListener("mouseleave",function(){scene.style.transform="";});
- }
 }
 
+/* pause hero animation while it is off-screen */
+if(hero&&"IntersectionObserver" in window){
+ new IntersectionObserver(function(es){
+  hero.classList.toggle("anim-paused",!es[0].isIntersecting);
+ },{threshold:0}).observe(hero);
+}
+
+/* 3D tilt + glare on cards — desktop pointer only */
+if(finePointer&&!reduced){
+ document.querySelectorAll(".card,.step,.trust-card,.glance,.games-panel,.trust-main").forEach(function(el){
+  var max=(el.classList.contains("card")||el.classList.contains("step")||el.classList.contains("trust-card"))?7:4;
+  el.addEventListener("pointermove",function(e){
+   var r=el.getBoundingClientRect();
+   var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   el.style.setProperty("--ry",((x-.5)*2*max).toFixed(2)+"deg");
+   el.style.setProperty("--rx",((.5-y)*2*max).toFixed(2)+"deg");
+   el.style.setProperty("--mx",(x*100).toFixed(1)+"%");
+   el.style.setProperty("--my",(y*100).toFixed(1)+"%");
+  },{passive:true});
+  el.addEventListener("pointerleave",function(){
+   el.style.setProperty("--rx","0deg");
+   el.style.setProperty("--ry","0deg");
+  });
+ });
+}
+
+/* scroll reveal — elements are only hidden once JS confirms it can reveal them */
+if("IntersectionObserver" in window&&!reduced){
+ var revealEls=document.querySelectorAll(".head,.about-copy,.glance,.card,.step,.games-panel,.trust-main,.trust-card,.faq-item,.contact-copy,.form-card");
+ revealEls.forEach(function(el){
+  var sibs=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;
+  el.style.setProperty("--d",((sibs%4)*0.09).toFixed(2)+"s");
+  el.classList.add("reveal");
+ });
+ var rio=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}
+ })},{threshold:.05,rootMargin:"0px 0px 14% 0px"});
+ revealEls.forEach(function(el){rio.observe(el)});
+}
 })();
 </script>
 </body>
