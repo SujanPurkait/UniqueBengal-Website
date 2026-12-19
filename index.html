@@ -922,9 +922,15 @@ footer .wrap{position:relative;z-index:1}
     <div class="form-card">
       <form id="enquiry">
         <h3>Send an Enquiry</h3>
-        <p>Fill this in and it opens WhatsApp with your message ready to send.</p>
+        <p>Fill this in and we will reply to you by email or WhatsApp.</p>
         <label>Your Name
           <input type="text" id="fName" placeholder="e.g. Rahul Sharma" autocomplete="name" required />
+        </label>
+        <label>Your Email
+          <input type="email" id="fEmail" placeholder="e.g. you@example.com" autocomplete="email" required />
+        </label>
+        <label>Your Phone / WhatsApp
+          <input type="tel" id="fPhone" placeholder="e.g. +91 98XXXXXXXX" autocomplete="tel" />
         </label>
         <label>Service You Need
           <select id="fService">
@@ -941,9 +947,10 @@ footer .wrap{position:relative;z-index:1}
         <label>Tell Us About Your Project
           <textarea id="fMsg" placeholder="What do you want to build? Any timeline in mind?"></textarea>
         </label>
-        <button class="btn btn-main" type="submit">Send via WhatsApp
+        <button class="btn btn-main" type="submit" id="fBtn">Send Enquiry
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
+        <p id="fStatus" role="status" aria-live="polite" style="margin:12px 0 0;font-weight:600"></p>
       </form>
     </div>
   </div>
@@ -1029,17 +1036,35 @@ if("IntersectionObserver" in window&&!reduced){
  document.querySelectorAll("[data-count]").forEach(function(el){io.observe(el)});
 }
 
-/* enquiry form -> WhatsApp */
+/* enquiry form -> email (FormSubmit) */
 var form=document.getElementById("enquiry");
 if(form)form.addEventListener("submit",function(e){
  e.preventDefault();
  var name=document.getElementById("fName").value.trim();
+ var email=document.getElementById("fEmail").value.trim();
+ var phone=document.getElementById("fPhone").value.trim();
  var service=document.getElementById("fService").value;
  var msg=document.getElementById("fMsg").value.trim();
- var lines=["Hello Unique Bengal, I would like to enquire about: "+service+"."];
- if(name)lines.push("My name is "+name+".");
- if(msg)lines.push(msg);
- window.open("https://wa.me/917699180847?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+ var btn=document.getElementById("fBtn"),status=document.getElementById("fStatus");
+ btn.disabled=true;btn.style.opacity=".65";status.style.color="inherit";status.textContent="Sending…";
+ fetch("https://formsubmit.co/ajax/sujanpurkait20@gmail.com",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Accept":"application/json"},
+  body:JSON.stringify({
+   name:name,email:email,phone:phone,service:service,message:msg,
+   _subject:"New enquiry from uniquebengal.com — "+service,
+   _template:"table",_captcha:"false"
+  })
+ }).then(function(r){return r.json()}).then(function(d){
+  if(d&&(d.success===true||d.success==="true")){
+   status.style.color="#15803d";
+   status.textContent="Thank you! Your enquiry has been sent. We will reply soon.";
+   form.reset();
+  }else{throw new Error("send failed")}
+ }).catch(function(){
+  status.style.color="#b91c1c";
+  status.textContent="Sorry, sending failed. Please WhatsApp us at +91 76991 80847.";
+ }).finally(function(){btn.disabled=false;btn.style.opacity=""});
 });
 
 /* ===== 3D animation behaviour ===== */
